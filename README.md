@@ -20,10 +20,10 @@ npm run build      # 建置到 dist/
 | 圖片 | `src/assets/`（原始素材用 `node scripts/import-assets.mjs` 重新匯入） |
 | 顏色、字體 | `src/styles/global.css` 開頭的變數 |
 
-### 「待確認」標記
+### 還沒確認的內容
 
-`site.js` 裡標 `draft: true` 的是暫時的替代文字，網站上會顯示橘色虛線「待確認」標記。
-全部確認後，把 `SHOW_DRAFT_MARKS` 改成 `false`，標記就會全部隱藏。
+`site.js` 和 `details.js` 裡標 `draft: true` 的是待確認內容。目前 `SHOW_DRAFT_MARKS = false`：標記不顯示，待確認的數據、評價、指南、FAQ 也不會出現在網站上。
+確認後填入正確文字並刪掉該筆的 `draft: true`，就會出現。想在本機看到全部標記，暫時把 `SHOW_DRAFT_MARKS` 改成 `true`。
 
 ## 上架（GitHub Pages）
 

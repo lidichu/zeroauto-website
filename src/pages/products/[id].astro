@@ -6,7 +6,7 @@ import WorkCard from '../../components/WorkCard.astro';
 import Draft from '../../components/Draft.astro';
 import Icon from '../../components/Icon.astro';
 import { img } from '../../lib/images.js';
-import { products, works, contact } from '../../data/site.js';
+import { products, works, contact, SHOW_DRAFT_MARKS } from '../../data/site.js';
 import { productDetails, serviceFaq } from '../../data/details.js';
 
 export function getStaticPaths() {
@@ -35,7 +35,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
       <div class="pd-hero__stage" data-spotlight data-hero-fade>
         <Image src={img(p.image)} alt={`${p.name} 產品圖`} widths={[640, 1000]} sizes="(max-width: 1023px) 100vw, 55vw" loading="eager" class="product__img" />
-        {p.draft && <p class="pd-hero__draft"><Draft text={p.draftNote} /></p>}
+        {SHOW_DRAFT_MARKS && p.draft && <p class="pd-hero__draft"><Draft text={p.draftNote} /></p>}
       </div>
     </div>
   </section>

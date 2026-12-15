@@ -11,6 +11,7 @@ const usedServices = services.filter((s) => works.some((w) => w.service === s.id
 const tree = {};
 for (const w of works) {
   tree[w.brand] ??= {};
+  if (!w.model) continue;
   tree[w.brand][w.model] ??= [];
   if (w.year && !tree[w.brand][w.model].includes(w.year)) tree[w.brand][w.model].push(w.year);
 }

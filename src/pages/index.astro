@@ -83,7 +83,7 @@ const others = works.slice(1);
         <p class="map__note">示意圖・實際服務範圍以預約確認為準</p>
       </div>
     </div>
-    <div class="wrap stats">
+    {stats.length > 1 && <div class="wrap stats">
       {stats.map((s) => (
         <div class="stat" data-reveal>
           <p class="stat__num">
@@ -93,7 +93,7 @@ const others = works.slice(1);
           <p class="stat__label">{s.label}{s.note && <span class="stat__note">{s.note}</span>}<Draft show={s.draft} text="數字待提供" /></p>
         </div>
       ))}
-    </div>
+    </div>}
   </section>
 
   <!-- 4. 六大類服務（桌機水平捲動 / 手機左右滑動） -->
@@ -234,7 +234,7 @@ const others = works.slice(1);
   </section>
 
   <!-- 9. 客戶評價 -->
-  <section class="reviews">
+  {reviews.length > 0 && <section class="reviews">
     <div class="wrap"><p class="eyebrow">Reviews</p></div>
     <div class="marquee" data-marquee>
       <div class="marquee__track">
@@ -246,7 +246,7 @@ const others = works.slice(1);
         ))}
       </div>
     </div>
-  </section>
+  </section>}
 
   <!-- 10. 車主指南 + 常見問題 -->
   <section class="section faq" id="faq">
@@ -256,12 +256,12 @@ const others = works.slice(1);
           <p class="eyebrow" data-reveal>FAQ</p>
           <h2 data-reveal>先弄清楚，<br />再安心選擇</h2>
         </div>
-        <div class="guides">
+        {guides.length > 0 && <div class="guides">
           <p class="guides__title">車主指南<Draft text="文章撰寫中" /></p>
           {guides.map((g) => (
             <a class="guide" href={`${base}/faq/`} data-reveal><span>{g.tag}</span>{g.title}</a>
           ))}
-        </div>
+        </div>}
       </div>
       <div class="faq__list">
         {faq.map((f) => (

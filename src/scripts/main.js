@@ -315,8 +315,9 @@ function initWorksFilter() {
     $$('.fchip', b.parentElement).forEach((x) => x.classList.toggle('is-active', x === b));
     if (key === 'brand') {
       state.model = ''; state.year = '';
-      rowModel.hidden = !state.brand; rowYear.hidden = true;
-      if (state.brand) chips('model', Object.keys(tree[state.brand]));
+      const models = state.brand ? Object.keys(tree[state.brand]) : [];
+      rowModel.hidden = !models.length; rowYear.hidden = true;
+      if (models.length) chips('model', models);
     }
     if (key === 'model') {
       state.year = '';

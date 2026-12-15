@@ -1,8 +1,12 @@
 // ZeroAuto 網站內容資料。改文字、加案例、改聯絡方式，都在這個檔案。
 // draft: true 的內容是「待確認的替代文字」，SHOW_DRAFT_MARKS 為 true 時會在網站上標示「待確認」。
-// 上線前：確認完所有 draft 內容後，把 SHOW_DRAFT_MARKS 改成 false。
+// SHOW_DRAFT_MARKS 為 false（正式上線）時：標記隱藏，標 draft 的數據、評價、FAQ 也不會顯示。
+// 內容確認後，填入正確文字並拿掉該筆的 draft: true，就會出現在網站上。
 
-export const SHOW_DRAFT_MARKS = true;
+export const SHOW_DRAFT_MARKS = false;
+
+// 正式上線時濾掉還沒確認的項目
+export const visible = (list) => (SHOW_DRAFT_MARKS ? list : list.filter((x) => !x.draft));
 
 export const contact = {
   phone: '0987-791725',
@@ -21,12 +25,12 @@ export const brand = {
   promise: '買得安心、裝得放心、用得順心。',
 };
 
-export const stats = [
+export const stats = visible([
   { label: '服務年資', value: null, unit: '年', draft: true },
   { label: '累積安裝', value: null, unit: '台', draft: true },
   { label: '服務縣市', value: 3, unit: '個', note: '台北・新北・桃園' },
   { label: 'Google 評價', value: null, unit: '顆星', draft: true },
-];
+]);
 
 export const services = [
   {
@@ -84,7 +88,7 @@ export const process = [
   { no: '03', title: '預約施工', text: '約定日期、時段與施工地點，住家或公司都可以。', note: '訂金規則待確認', draft: true },
   { no: '04', title: '到府施工', text: '技師準時到達，先做內裝保護，再進行安裝與線路整理。' },
   { no: '05', title: '測試與教學', text: '逐項確認畫面、聲音、連線功能，並當場教您操作。' },
-  { no: '06', title: '安心使用', text: '享有保固與後續諮詢，使用上有任何問題，LINE 找我們就好。', note: '保固期限待確認', draft: true },
+  { no: '06', title: '安心使用', text: '完工後持續提供諮詢，使用上有任何問題，LINE 找我們就好。', note: '保固期限待確認', draft: true },
 ];
 
 export const works = [
@@ -108,7 +112,7 @@ export const works = [
     note: '夜間與地下室也清楚，停車更安心。',
   },
   {
-    slug: 'honda-v59gh', brand: 'HONDA', brandZh: '本田', model: '車型待補', year: '',
+    slug: 'honda-v59gh', brand: 'HONDA', brandZh: '本田', model: '', year: '',
     items: ['行車記錄器'], product: '快譯通 V59GH', service: 'vision',
     cover: 'works/honda-v59gh/after-1.jpg', draft: true,
     note: '前後 2K 行車記錄器，線路沿飾板隱藏。',
@@ -139,26 +143,29 @@ export const products = [
   },
 ];
 
-export const reviews = [
+export const reviews = visible([
   { name: '待提供', text: '這裡會放上真實的 Google 評論內容。', draft: true },
   { name: '待提供', text: '請提供 3–6 則客戶同意公開的評價。', draft: true },
   { name: '待提供', text: '評論者姓名會以「王○明」方式部分遮蔽。', draft: true },
-];
+]);
 
-export const guides = [
-  { title: '電子後視鏡怎麼選？S82A、S91A、S95B 差異比較', tag: '選購指南' },
-  { title: '到府安裝和門市安裝，差在哪？', tag: '服務說明' },
-  { title: '新北到府安裝電子後視鏡：流程與時間', tag: '在地服務' },
-];
+export const guides = visible([
+  { title: '電子後視鏡怎麼選？S82A、S91A、S95B 差異比較', tag: '選購指南', draft: true },
+  { title: '到府安裝和門市安裝，差在哪？', tag: '服務說明', draft: true },
+  { title: '新北到府安裝電子後視鏡：流程與時間', tag: '在地服務', draft: true },
+]);
 
-export const faq = [
-  { q: '到府安裝需要什麼場地條件？', a: '答案待技師確認後補上（例如：可停車的平面空間、基本照明）。', draft: true },
-  { q: '安裝大概需要多久？', a: '答案待技師確認後補上（依項目與車款不同）。', draft: true },
-  { q: '服務範圍以外的地區可以安裝嗎？', a: '目前主要服務台北市、新北市、桃園市，其他地區歡迎先 LINE 詢問。' },
-  { q: '可以自備產品請你們安裝嗎？', a: '答案待確認後補上。', draft: true },
-  { q: '費用怎麼計算？有到府服務費嗎？', a: '答案待確認後補上。', draft: true },
-  { q: '保固多久？壞了怎麼處理？', a: '答案待確認後補上。', draft: true },
-];
+// group：常見問題頁的分類
+export const faq = visible([
+  { group: '到府安裝', q: '一定要去門市嗎？', a: '不用。我們採預約制到府安裝，依約定時間到您的住家或公司施工。' },
+  { group: '到府安裝', q: '服務範圍以外的地區可以安裝嗎？', a: '目前主要服務台北市、新北市、桃園市，其他地區歡迎先 LINE 詢問。' },
+  { group: '到府安裝', q: '到府安裝需要什麼場地條件？', a: '答案待技師確認後補上（例如：可停車的平面空間、基本照明）。', draft: true },
+  { group: '預約與費用', q: '要怎麼預約？', a: '可以填寫線上預約表單，或直接用 LINE、電話聯絡。告訴我們車款、年份與想升級的項目，我們會再與您確認方案、報價與時間。' },
+  { group: '預約與費用', q: '施工前會先報價嗎？', a: '會。施工前會先說明產品功能、施工方式與相關費用，您確認後才安排施工。' },
+  { group: '預約與費用', q: '不確定適合哪一種設備怎麼辦？', a: '沒關係，先告訴我們車款、使用習慣與預算，我們再建議合適的選擇，不會盲目推薦高價產品。' },
+  { group: '預約與費用', q: '有到府服務費嗎？', a: '答案待確認後補上。', draft: true },
+  { group: '預約與費用', q: '保固多久？壞了怎麼處理？', a: '答案待確認後補上。', draft: true },
+]);
 
 export const nav = [
   { label: '關於我們', href: '/about/' },

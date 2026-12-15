@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Draft from '../components/Draft.astro';
-import { contact, services } from '../data/site.js';
+import { contact, services, SHOW_DRAFT_MARKS } from '../data/site.js';
 import { districts, carBrands, budgets } from '../data/areas.js';
 import '../styles/contact.css';
 
@@ -30,7 +30,7 @@ const serviceOptions = [...services.flatMap((s) => s.items), '不確定，想先
         <a class="choice" href={contact.phoneHref} data-reveal>
           <span class="choice__no">03</span>
           <h2>我想直接通話</h2>
-          <p>服務時間：{contact.hours.text}<Draft show={contact.hours.draft} /></p>
+          <p>{contact.hours.draft && !SHOW_DRAFT_MARKS ? '直接告訴我們車款與想升級的項目，討論更快。' : `服務時間：${contact.hours.text}`}<Draft show={contact.hours.draft} /></p>
           <span class="choice__cta"><Icon name="phone" />{contact.phone}</span>
         </a>
       </div>
@@ -49,8 +49,8 @@ const serviceOptions = [...services.flatMap((s) => s.items), '不確定，想先
           <p class="area-box__note">其他地區請先 LINE 詢問。</p>
         </div>
         <div class="quote-note">
-          <p class="quote-note__title">報價說明<Draft text="「不臨時加價」待確認" /></p>
-          <p>產品價格會因車款、年份、配備與市場價格而不同，實際費用以施工前確認的報價為準；報價確認後才安排施工，不會在現場臨時加價。</p>
+          <p class="quote-note__title">報價說明</p>
+          <p>產品價格會因車款、年份、配備與市場價格而不同，實際費用以施工前確認的報價為準；您確認報價後，我們才安排施工。</p>
         </div>
       </aside>
 
