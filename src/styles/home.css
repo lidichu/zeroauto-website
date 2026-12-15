@@ -121,12 +121,13 @@
 
 /* ---------- 施工工藝 ---------- */
 .craft__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 110px); }
-.craft__head { position: relative; }
+.craft__head { position: relative; container-type: inline-size; }
+/* 標題隨欄寬縮放，避免「，」單獨掉到下一行 */
+.craft__head h2 { font-size: min(var(--fs-h1), 13.2cqi); }
 .craft__head .section-head { position: sticky; top: calc(var(--header-h) + 60px); }
 .craft__list { display: grid; gap: clamp(56px, 8vw, 120px); }
 .craft__media { aspect-ratio: 4 / 3; border-radius: var(--radius); }
-.craft__media img { height: 118%; filter: grayscale(1) contrast(1.1) brightness(.9); transition: filter 1s; }
-.craft__item:hover .craft__media img { filter: grayscale(0) contrast(1.05); }
+.craft__media img { height: 118%; filter: contrast(1.05); }
 .craft__item figcaption { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; margin-top: 24px; }
 .craft__no { grid-row: span 2; font-family: var(--f-en); color: var(--red); font-size: .9rem; padding-top: 6px; }
 .craft__item h3 { font-size: var(--fs-h3); }
