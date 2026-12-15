@@ -40,7 +40,7 @@
 .manifesto { padding-block: clamp(120px, 18vw, 240px); }
 .manifesto .eyebrow { margin-bottom: 36px; }
 .manifesto__text { font-family: var(--f-serif); font-size: clamp(1.7rem, 1rem + 3.2vw, 3.6rem); font-weight: 600; line-height: 1.55; letter-spacing: 0.06em; max-width: 22em; }
-.manifesto__text .char { color: var(--text); }
+.manifesto__text .char { color: var(--text); display: inline !important; } /* inline 才會套用中文標點避頭尾 */
 .js .manifesto__text .char { opacity: 0.14; }
 
 /* ---------- 到府服務 ---------- */

@@ -40,13 +40,8 @@ const others = works.slice(1);
     </div>
   </section>
 
-  <!-- 2. 品牌宣言（捲動逐字亮起） -->
-  <section class="manifesto" data-manifesto>
-    <div class="wrap">
-      <p class="eyebrow">Our Promise</p>
-      <p class="manifesto__text" data-manifesto-text>{manifesto}</p>
-    </div>
-  </section>
+  <!-- 2. 車款說明：案例照片少，但能處理的車款很多 -->
+  <CarCoverage />
 
   <!-- 3. 到府服務 + 信任數據 -->
   <section class="section coverage" id="coverage">
@@ -180,8 +175,13 @@ const others = works.slice(1);
     </div>
   </section>
 
-  <!-- 車款說明：案例照片少，但能處理的車款很多 -->
-  <CarCoverage />
+  <!-- 品牌宣言（捲動逐字亮起） -->
+  <section class="manifesto" data-manifesto>
+    <div class="wrap">
+      <p class="eyebrow">Our Promise</p>
+      <p class="manifesto__text" data-manifesto-text>{manifesto}</p>
+    </div>
+  </section>
 
   <!-- 7. 精選產品（淺色舞台 + 聚光燈） -->
   <section class="section products" id="products">

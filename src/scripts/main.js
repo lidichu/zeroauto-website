@@ -395,13 +395,15 @@ function start() {
   initHoverReveal();
   initWorksFilter();
   initGallery();
+  // 會釘住畫面的區塊要最先建立，並依頁面順序（首頁：服務 → 品牌宣言；關於我們：品牌故事 → 經營理念），
+  // 否則後面的捲動動畫會提早觸發
+  initServices();
+  initManifesto();
   initChapters();
   initToc();
   initReveals();
-  initManifesto();
   initMap();
   initCounters();
-  initServices();
   initParallax();
   initBeforeAfter();
   initSpotlight();
