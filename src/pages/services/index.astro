@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import Draft from '../../components/Draft.astro';
+import { img } from '../../lib/images.js';
+import { services, process } from '../../data/site.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="服務項目｜ZeroAuto 立曄汽車科技" description="車載影音、行車視野、行車提醒、尾門升級、座艙娛樂、車內電子。預約制到府安裝，服務台北市、新北市、桃園市。">
+  <PageHero eyebrow="Services" title="為您的車，<br />找到合適的升級" lead="依照車款、原車配備與使用習慣，提供合適的產品建議、安裝規劃與專業施工。不只是把設備裝好，更重視每一天的使用體驗。" crumbs={[{ label: '服務項目' }]} />
+
+  <section class="section svc-list-wrap">
+    <div class="wrap">
+      <ul class="svc-list" data-hover-reveal>
+        {services.map((s) => (
+          <li class="svc-row" data-reveal>
+            <a href={`${base}/services/${s.id}/`} data-hover-img={img(s.image).src}>
+              <span class="svc-row__no">{s.no}</span>
+              <span class="svc-row__title">{s.title}<Draft show={s.draft} /></span>
+              <span class="svc-row__en">{s.en}</span>
+              <span class="svc-row__items">{s.items.join('・')}</span>
+              <span class="svc-row__arrow" aria-hidden="true">→</span>
+            </a>
+            <div class="svc-row__thumb media"><Image src={img(s.image)} alt="" widths={[600]} sizes="90vw" /></div>
+          </li>
+        ))}
+      </ul>
+      <div class="hover-img" data-hover-follow aria-hidden="true"><img alt="" /></div>
+    </div>
+  </section>
+
+  <section class="section process">
+    <div class="wrap process__grid">
+      <div class="process__head">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Process</p>
+          <h2 data-reveal>從第一次詢問，<br />到每天安心使用</h2>
+          <p data-reveal>每一項服務都依照同樣的六個步驟進行。</p>
+        </div>
+      </div>
+      <ol class="steps" data-steps>
+        <span class="steps__line" aria-hidden="true"><span data-steps-bar></span></span>
+        {process.map((s) => (
+          <li class="step" data-step>
+            <span class="step__no">{s.no}</span>
+            <div><h3>{s.title}</h3><p>{s.text}{s.note && <Draft text={s.note} />}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBlock />
+</Base>

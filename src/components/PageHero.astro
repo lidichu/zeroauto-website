@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../lib/images.js';
+// 內頁標題區：麵包屑 + 英文小標 + 大標（逐字浮現）+ 說明 + 可選背景圖
+const { eyebrow, title, lead, image, crumbs = [] } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class:list={['page-hero', image && 'page-hero--image', 'grain']}>
+  {image && (
+    <div class="page-hero__media" data-page-hero-media>
+      <Image src={img(image)} alt="" widths={[640, 1000, 1600]} sizes="100vw" loading="eager" />
+    </div>
+  )}
+  <div class="wrap page-hero__inner">
+    <nav class="crumbs" aria-label="導覽路徑" data-hero-fade>
+      <a href={`${base}/`}>首頁</a>
+      {crumbs.map((c) => (c.href ? <a href={`${base}${c.href}`}>{c.label}</a> : <span>{c.label}</span>))}
+    </nav>
+    {eyebrow && <p class="eyebrow" data-hero-fade>{eyebrow}</p>}
+    <h1 class="page-hero__title" data-split-title set:html={title} />
+    {lead && <p class="page-hero__lead" data-hero-fade>{lead}</p>}
+    <slot />
+  </div>
+</section>

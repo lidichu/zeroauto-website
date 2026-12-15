@@ -1,0 +1,279 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Draft from '../components/Draft.astro';
+import { img } from '../lib/images.js';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import WorkCard from '../components/WorkCard.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { brand, contact, stats, services, craft, process, works, products, reviews, guides, faq } from '../data/site.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const manifesto = '我們不以低價吸引您，也不推薦用不到的高價設備。先了解您的車與用車習慣，再給最適合的方案。';
+const featured = works[0];
+const others = works.slice(1);
+---
+<Base isHome>
+  <!-- 1. 主視覺 -->
+  <section class="hero grain" data-hero>
+    <div class="hero__media" data-hero-media>
+      <Image src={img('works/toyota-corolla-cross/after-2.jpg')} alt="夜間行駛中的電子後視鏡畫面" widths={[640, 960, 1600]} sizes="100vw" loading="eager" fetchpriority="high" class="hero__img is-active" />
+      <Image src={img('works/toyota-camry/after-2.jpg')} alt="地下室停車場中的電子後視鏡畫面" widths={[640, 960, 1600]} sizes="100vw" class="hero__img" />
+    </div>
+    <div class="hero__shade"></div>
+    <div class="wrap hero__content">
+      <p class="eyebrow" data-hero-fade>Mobile Installation</p>
+      <h1 class="hero__title" data-split>
+        <span>專注細節，</span><span>讓每一次升級<br class="sp" />都值得信賴。</span>
+      </h1>
+      <p class="hero__sub" data-hero-fade>汽車影音與車用電子整合・預約制到府安裝・{contact.areas.join(' / ')}</p>
+      <div class="hero__ctas" data-hero-fade>
+        <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />LINE 預約到府安裝</a>
+        <a href={`${base}/contact/`} class="btn"><Icon name="form" />線上填寫預約</a>
+      </div>
+    </div>
+    <div class="hero__foot wrap" data-hero-fade>
+      <span class="hero__scroll"><i></i>Scroll</span>
+      <span class="hero__area"><Icon name="pin" />到府服務：{contact.areas.join('・')}</span>
+    </div>
+  </section>
+
+  <!-- 2. 品牌宣言（捲動逐字亮起） -->
+  <section class="manifesto" data-manifesto>
+    <div class="wrap">
+      <p class="eyebrow">Our Promise</p>
+      <p class="manifesto__text" data-manifesto-text>{manifesto}</p>
+    </div>
+  </section>
+
+  <!-- 3. 到府服務 + 信任數據 -->
+  <section class="section coverage" id="coverage">
+    <div class="wrap coverage__grid">
+      <div class="coverage__copy">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Mobile Service</p>
+          <h2 data-reveal>專業，不受地點限制</h2>
+          <p data-reveal>預約制到府安裝，服務台北市、新北市、桃園市。在您的住家或公司，就能完成設備升級，不用特地請假跑門市。</p>
+        </div>
+        <div class="media coverage__photo" data-reveal>
+          <Image src={img('works/mitsubishi-zinger/android-during-3.jpg')} alt="技師在客戶指定的停車場進行到府安裝" widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 45vw" />
+          <span class="coverage__photo-tag">到府施工實景</span>
+        </div>
+      </div>
+      <div class="coverage__map" data-map>
+        <svg viewBox="0 0 420 440" class="map" role="img" aria-label="服務範圍：台北市、新北市、桃園市">
+          <defs>
+            <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="rgba(255,255,255,.12)" /></pattern>
+          </defs>
+          <rect width="420" height="440" fill="url(#dots)" />
+          <!-- 示意地圖（非實際比例） -->
+          <path class="map__area" data-area="0" d="M236 92 L292 70 L350 84 L392 128 L398 196 L372 262 L330 318 L286 360 L238 372 L214 334 L232 286 L214 246 L178 236 L166 196 L186 150 Z" />
+          <path class="map__area map__area--city" data-area="1" d="M262 168 L298 156 L326 178 L328 214 L304 240 L270 236 L252 208 Z" />
+          <path class="map__area" data-area="2" d="M60 196 L120 166 L166 196 L178 236 L214 246 L232 286 L214 334 L176 352 L124 340 L80 300 L52 252 Z" />
+          <path class="map__route" data-route d="M118 272 C 170 262, 200 232, 230 214 S 276 200, 292 198" />
+          <circle class="map__dot" cx="118" cy="272" r="5" />
+          <circle class="map__dot map__dot--end" cx="292" cy="198" r="7" />
+          <g class="map__labels">
+            <text x="300" y="300" data-label="0">新北市</text>
+            <text x="274" y="206" class="map__label--city" data-label="1">台北市</text>
+            <text x="98" y="250" data-label="2">桃園市</text>
+          </g>
+        </svg>
+        <p class="map__note">示意圖・實際服務範圍以預約確認為準</p>
+      </div>
+    </div>
+    <div class="wrap stats">
+      {stats.map((s) => (
+        <div class="stat" data-reveal>
+          <p class="stat__num">
+            {s.value !== null ? <span data-count={s.value}>0</span> : <span class="stat__ph">—</span>}
+            <small>{s.unit}</small>
+          </p>
+          <p class="stat__label">{s.label}{s.note && <span class="stat__note">{s.note}</span>}<Draft show={s.draft} text="數字待提供" /></p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. 六大類服務（桌機水平捲動 / 手機左右滑動） -->
+  <section class="services" id="services" data-services>
+    <div class="wrap services__head">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Services</p>
+        <h2 data-reveal>為您的車，找到合適的升級</h2>
+        <p data-reveal>依照車款、原車配備與使用習慣，規劃合適的設備與施工方式。</p>
+      </div>
+      <div class="services__progress" aria-hidden="true"><span data-services-bar></span></div>
+    </div>
+    <div class="services__viewport" data-services-viewport>
+      <div class="services__track" data-services-track>
+        {services.map((s) => (
+          <article class="svc" id={`svc-${s.id}`}>
+            <div class="svc__media media">
+              <Image src={img(s.image)} alt={s.title} widths={[480, 800]} sizes="(max-width: 767px) 82vw, 30vw" />
+            </div>
+            <div class="svc__body">
+              <p class="svc__no">{s.no}<span>{s.en}</span></p>
+              <h3 class="svc__title">{s.title}<Draft show={s.draft} /></h3>
+              <p class="svc__lead">{s.lead}</p>
+              <ul class="svc__items">
+                {s.items.map((it) => <li>{it}<Draft show={s.draftItems?.includes(it)} /></li>)}
+              </ul>
+              <a href={`${base}/services/${s.id}/`} class="link-arrow">了解{s.title}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 施工工藝 -->
+  <section class="section craft">
+    <div class="wrap craft__grid">
+      <div class="craft__head">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Craftsmanship</p>
+          <h2 data-reveal>看不見的地方，<br />也做好。</h2>
+          <p data-reveal>線路配置、設備固定、施工細節、內裝保護。把每個細節做好，是我們對品質最基本的堅持。</p>
+        </div>
+      </div>
+      <div class="craft__list">
+        {craft.map((c, i) => (
+          <figure class="craft__item">
+            <div class="media craft__media" data-parallax>
+              <Image src={img(c.image)} alt={c.title} widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 50vw" />
+            </div>
+            <figcaption>
+              <span class="craft__no">0{i + 1}</span>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 施工案例 -->
+  <section class="section works" id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Works</p>
+        <h2 data-reveal>升級之後，每天用得到的改變</h2>
+        <p data-reveal>拖曳中間的把手，看看施工前後的差別。</p>
+      </div>
+      <BeforeAfter before={featured.before} after={featured.after} alt={`${featured.brand} ${featured.model}`} />
+      <div class="ba__caption">
+        <div>
+          <p class="work__car">{featured.brand} {featured.model}<span>｜{featured.year}</span></p>
+          <p class="work__items">{featured.items.join(' ＋ ')}</p>
+        </div>
+        <p class="work__note">{featured.note}</p>
+      </div>
+
+      <div class="works__list" data-snap>
+        {others.map((w) => <WorkCard w={w} />)}
+      </div>
+      <div class="more" data-reveal><a href={`${base}/works/`} class="btn">查看全部施工案例</a></div>
+    </div>
+  </section>
+
+  <!-- 7. 精選產品（淺色舞台 + 聚光燈） -->
+  <section class="section products" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Products</p>
+        <h2 data-reveal>精選電子後視鏡</h2>
+        <p data-reveal>依車款、後擋玻璃隔熱紙與使用需求，建議合適的鏡頭配置。</p>
+      </div>
+      <div class="products__list" data-snap>
+        {products.map((p) => (
+          <article class="product" data-spotlight data-reveal>
+            <div class="product__stage">
+              <Image src={img(p.image)} alt={`${p.name} ${p.title}`} widths={[480, 800]} sizes="(max-width: 767px) 82vw, 30vw" class="product__img" />
+            </div>
+            <div class="product__body">
+              <p class="product__name">{p.name}<Draft show={p.draft} text={p.draftNote} /></p>
+              <h3>{p.title}</h3>
+              <p class="product__sub">{p.sub}</p>
+              <dl class="product__specs">
+                {p.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+              </dl>
+              <a href={`${base}/products/${p.id}/`} class="link-arrow">查看產品介紹</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 服務流程 -->
+  <section class="section process" id="process">
+    <div class="wrap process__grid">
+      <div class="process__head">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Process</p>
+          <h2 data-reveal>從第一次詢問，<br />到每天安心使用</h2>
+          <p data-reveal>施工前把產品、價格與施工方式說清楚，讓您買得明白，也裝得安心。</p>
+        </div>
+      </div>
+      <ol class="steps" data-steps>
+        <span class="steps__line" aria-hidden="true"><span data-steps-bar></span></span>
+        {process.map((s) => (
+          <li class="step" data-step>
+            <span class="step__no">{s.no}</span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.text}{s.note && <Draft text={s.note} />}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 9. 客戶評價 -->
+  <section class="reviews">
+    <div class="wrap"><p class="eyebrow">Reviews</p></div>
+    <div class="marquee" data-marquee>
+      <div class="marquee__track">
+        {[...reviews, ...reviews, ...reviews, ...reviews].map((r) => (
+          <blockquote class="review">
+            <p>「{r.text}」</p>
+            <cite>{r.name}<Draft show={r.draft} /></cite>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 車主指南 + 常見問題 -->
+  <section class="section faq" id="faq">
+    <div class="wrap faq__grid">
+      <div>
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>FAQ</p>
+          <h2 data-reveal>先弄清楚，<br />再安心選擇</h2>
+        </div>
+        <div class="guides">
+          <p class="guides__title">車主指南<Draft text="文章撰寫中" /></p>
+          {guides.map((g) => (
+            <a class="guide" href={`${base}/faq/`} data-reveal><span>{g.tag}</span>{g.title}</a>
+          ))}
+        </div>
+      </div>
+      <div class="faq__list">
+        {faq.map((f) => (
+          <details class="qa" data-reveal>
+            <summary>{f.q}<i aria-hidden="true"></i></summary>
+            <p>{f.a}{f.draft && <Draft />}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. 結尾 CTA：Z 字遮罩 -->
+  <CtaBlock />
+</Base>

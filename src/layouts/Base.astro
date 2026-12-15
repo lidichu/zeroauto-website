@@ -1,0 +1,133 @@
+---
+import '../styles/global.css';
+import '../styles/layout.css';
+import '../styles/home.css';
+import '../styles/pages.css';
+import Icon from '../components/Icon.astro';
+import logoH from '../assets/logo/zeroauto-logo-horizontal-reverse.svg?raw';
+import logoStacked from '../assets/logo/zeroauto-logo-stacked-reverse.svg?raw';
+import mark from '../assets/logo/zeroauto-mark-reverse.svg?raw';
+import { contact, brand, nav } from '../data/site.js';
+
+const {
+  title = `${brand.name}｜雙北・桃園 到府汽車影音與車用電子安裝`,
+  description = 'ZeroAuto 立曄汽車科技，專注汽車影音設備與車用電子整合服務。預約制到府安裝，服務台北市、新北市、桃園市：電子後視鏡、行車記錄器、安卓主機、倒車顯影、360 環景、汽車音響。',
+  isHome = false,
+} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = `${base}/`;
+const href = (h) => (h.startsWith('#') ? (isHome ? h : `${home}${h}`) : h.startsWith('/') ? `${base}${h}` : h);
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="zh-Hant-TW" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="zh_TW" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" />
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+      if ('scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
+      try { if (sessionStorage.getItem('za-intro')) document.documentElement.classList.add('intro-seen'); } catch (e) {}
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'AutomotiveBusiness', name: brand.name,
+      telephone: '+886-987-791725', areaServed: contact.areas,
+      description: '預約制到府汽車影音與車用電子安裝服務',
+    })} />
+  </head>
+  <body>
+    <!-- 載入畫面：Z 字 LOGO 組合（只在第一次進站播放） -->
+    <div class="intro" aria-hidden="true">
+      <div class="intro__mark" set:html={mark} />
+      <div class="intro__wipe"></div>
+    </div>
+
+    <header class="site-header" data-header>
+      <div class="site-header__inner">
+        <a href={home} class="site-header__logo" aria-label="ZeroAuto 立曄汽車 首頁" set:html={logoH} />
+        <nav class="site-nav" aria-label="主選單">
+          {nav.map((n) => <a href={href(n.href)} class:list={['site-nav__link', current.startsWith(href(n.href)) && 'is-current']}>{n.label}</a>)}
+        </nav>
+        <div class="site-header__cta">
+          <a href={`${base}/contact/`} class="btn btn--primary btn--sm">預約到府安裝</a>
+          <button class="menu-btn" data-menu-btn aria-label="開啟選單" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 全螢幕選單 -->
+    <div class="menu" data-menu>
+      <div class="menu__inner wrap">
+        <nav class="menu__nav">
+          {nav.map((n, i) => (
+            <a href={href(n.href)} class="menu__link" data-menu-link>
+              <span class="menu__no">0{i + 1}</span>{n.label}
+            </a>
+          ))}
+          <a href={`${base}/contact/`} class="menu__link" data-menu-link><span class="menu__no">0{nav.length + 1}</span>預約諮詢</a>
+        </nav>
+        <div class="menu__aside">
+          <p class="eyebrow">Contact</p>
+          <a href={contact.phoneHref} class="menu__contact">{contact.phone}</a>
+          <a href={contact.lineHref} class="menu__contact" target="_blank" rel="noopener">LINE {contact.lineId}</a>
+          <p class="menu__area">到府服務：{contact.areas.join('・')}</p>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__grid">
+        <div class="site-footer__brand">
+          <div class="site-footer__logo" set:html={logoStacked} />
+          <p class="site-footer__slogan">{brand.slogan}</p>
+        </div>
+        <div class="site-footer__col">
+          <p class="eyebrow">Contact</p>
+          <a href={contact.phoneHref}>電話　{contact.phone}</a>
+          <a href={contact.lineHref} target="_blank" rel="noopener">LINE　{contact.lineId}</a>
+          <p>服務範圍　{contact.areas.join('・')}</p>
+        </div>
+        <div class="site-footer__col">
+          <p class="eyebrow">Menu</p>
+          {nav.map((n) => <a href={href(n.href)}>{n.label}</a>)}
+          <a href={`${base}/contact/`}>預約諮詢</a>
+        </div>
+      </div>
+      <div class="wrap site-footer__bottom">
+        <p>© {new Date().getFullYear()} ZeroAuto 立曄汽車科技</p>
+        <p>預約制到府安裝・台北市・新北市・桃園市</p>
+      </div>
+    </footer>
+
+    <!-- 大圖檢視 -->
+    <dialog class="lightbox" data-lightbox-dialog>
+      <img alt="" data-lightbox-img />
+      <button type="button" class="lightbox__close" data-lightbox-close aria-label="關閉">×</button>
+    </dialog>
+
+    <!-- 手機底部固定列 -->
+    <div class="mobile-bar">
+      <a href={contact.lineHref} target="_blank" rel="noopener" class="mobile-bar__btn mobile-bar__btn--line"><Icon name="line" />LINE 預約</a>
+      <a href={contact.phoneHref} class="mobile-bar__btn"><Icon name="phone" />撥打電話</a>
+    </div>
+
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

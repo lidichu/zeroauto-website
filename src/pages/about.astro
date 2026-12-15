@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { img } from '../lib/images.js';
+import { brand, contact } from '../data/site.js';
+import { about } from '../data/details.js';
+---
+<Base title="關於我們｜ZeroAuto 立曄汽車科技" description="ZeroAuto 立曄汽車科技：專業、細心、值得信賴的到府汽車影音與車用電子整合服務品牌。">
+  <PageHero eyebrow="About ZeroAuto" title="每一次升級，<br />都是一份信任的託付。" lead={brand.slogan} image="works/mitsubishi-zinger/android-during-3.jpg" crumbs={[{ label: '關於我們' }]} />
+
+  <section class="section about-intro">
+    <div class="wrap about-intro__grid">
+      <p class="eyebrow" data-reveal>About Us</p>
+      <div class="about-intro__text">
+        {about.intro.map((t) => <p data-reveal>{t}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 品牌故事：捲動逐字亮起 -->
+  <section class="manifesto" data-manifesto>
+    <div class="wrap">
+      <p class="eyebrow">Brand Story</p>
+      <p class="manifesto__text" data-manifesto-text>沒有華麗的門市裝潢，但我們願意把心思放在每一次施工，以及每一位客戶的需求上。</p>
+    </div>
+  </section>
+
+  <section class="section story">
+    <div class="wrap story__grid">
+      <div class="media story__media" data-parallax>
+        <Image src={img('works/toyota-corolla-cross/after-3.jpg')} alt="電子後視鏡安裝細節" widths={[480, 900]} sizes="(max-width: 767px) 100vw, 45vw" />
+      </div>
+      <div class="story__text">
+        {about.story.map((t) => <p data-reveal>{t}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 經營理念：編號章節，桌機釘住切換 -->
+  <section class="chapters" data-chapters>
+    <div class="wrap chapters__inner">
+      <div class="chapters__head">
+        <p class="eyebrow">Philosophy</p>
+        <h2>我們的經營理念</h2>
+        <p class="chapters__count"><span data-chapter-current>01</span> / 0{about.philosophy.length}</p>
+      </div>
+      <div class="chapters__list">
+        {about.philosophy.map(([t, p], k) => (
+          <article class="chapter" data-chapter>
+            <span class="chapter__no">0{k + 1}</span>
+            <h3>{t}</h3>
+            <p>{p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section values">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Core Values</p>
+        <h2 data-reveal>四個核心價值</h2>
+      </div>
+      <div class="values__grid">
+        {about.values.map(([t, en, p, tags], k) => (
+          <div class="value" data-reveal>
+            <p class="value__en"><span>0{k + 1}</span>{en}</p>
+            <h3>{t}</h3>
+            <p>{p}</p>
+            <ul>{tags.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section promises">
+    <div class="wrap promises__grid">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Our Promise</p>
+        <h2 data-reveal>我們的服務承諾</h2>
+        <p data-reveal>我們不追求最快完成每一筆安裝，而是在合理的時間內，把每一項工作細心做好。</p>
+      </div>
+      <ol class="promise-list">
+        {about.promises.map(([t, p]) => <li data-reveal><h3>{t}</h3><p>{p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="about-area">
+    <div class="wrap about-area__inner" data-reveal>
+      <p class="eyebrow">Service Area</p>
+      <p class="about-area__cities">{contact.areas.join('・')}</p>
+      <p>預約制到府安裝，在您的住家或公司完成升級。</p>
+    </div>
+  </section>
+
+  <CtaBlock />
+</Base>

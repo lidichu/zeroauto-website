@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Draft from '../components/Draft.astro';
+import { contact, services } from '../data/site.js';
+import { districts, carBrands, budgets } from '../data/areas.js';
+import '../styles/contact.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const serviceOptions = [...services.flatMap((s) => s.items), '不確定，想先諮詢'];
+---
+<Base title="預約諮詢｜ZeroAuto 立曄汽車科技" description="線上預約 ZeroAuto 到府安裝：台北市、新北市、桃園市。LINE @826hpsrl／電話 0987-791725。">
+  <section class="contact-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Contact</p>
+      <h1 data-reveal>想升級什麼？<br />選一個開始。</h1>
+      <div class="choices">
+        <a class="choice" href={contact.lineHref} target="_blank" rel="noopener" data-reveal>
+          <span class="choice__no">01</span>
+          <h2>我想詢問安裝</h2>
+          <p>傳車款與想升級的項目給我們，附上車內照片更好。</p>
+          <span class="choice__cta"><Icon name="line" />LINE {contact.lineId}</span>
+        </a>
+        <a class="choice choice--main" href="#booking" data-reveal>
+          <span class="choice__no">02</span>
+          <h2>我想直接預約</h2>
+          <p>填寫線上預約表單，我們會盡快與您聯繫確認方案與時間。</p>
+          <span class="choice__cta"><Icon name="form" />填寫預約表單</span>
+        </a>
+        <a class="choice" href={contact.phoneHref} data-reveal>
+          <span class="choice__no">03</span>
+          <h2>我想直接通話</h2>
+          <p>服務時間：{contact.hours.text}<Draft show={contact.hours.draft} /></p>
+          <span class="choice__cta"><Icon name="phone" />{contact.phone}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section booking" id="booking">
+    <div class="wrap booking__grid">
+      <aside class="booking__aside">
+        <p class="eyebrow">Booking</p>
+        <h2>線上預約到府安裝</h2>
+        <p class="booking__lead">三個步驟，約 2 分鐘。送出後我們會以電話或 LINE 與您確認方案、報價與施工時間。</p>
+        <div class="area-box">
+          <p class="area-box__title"><Icon name="pin" />到府服務範圍</p>
+          <p class="area-box__cities">{contact.areas.join('・')}</p>
+          <p class="area-box__note">其他地區請先 LINE 詢問。</p>
+        </div>
+        <div class="quote-note">
+          <p class="quote-note__title">報價說明<Draft text="「不臨時加價」待確認" /></p>
+          <p>產品價格會因車款、年份、配備與市場價格而不同，實際費用以施工前確認的報價為準；報價確認後才安排施工，不會在現場臨時加價。</p>
+        </div>
+      </aside>
+
+      <form class="form" data-booking novalidate data-endpoint={contact.formEndpoint} data-thanks={`${base}/contact/thanks/`} data-districts={JSON.stringify(districts)}>
+        <ol class="form__steps" aria-hidden="true">
+          <li class="is-active" data-step-dot>車輛資料</li>
+          <li data-step-dot>安裝需求</li>
+          <li data-step-dot>聯絡與時間</li>
+        </ol>
+        <div class="form__bar"><span data-form-bar></span></div>
+
+        <!-- 防機器人：真人看不到的欄位 -->
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="startedAt" />
+
+        <fieldset class="form__step is-active" data-form-step>
+          <legend>01　車輛資料</legend>
+          <label class="field">
+            <span>車廠 <em>*</em></span>
+            <select name="carBrand" required>
+              <option value="">請選擇</option>
+              {carBrands.map((b) => <option>{b}</option>)}
+            </select>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>車型 <em>*</em></span>
+              <input name="carModel" required placeholder="例：Corolla Cross" />
+            </label>
+            <label class="field">
+              <span>年份</span>
+              <input name="carYear" inputmode="numeric" placeholder="例：2021" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__step" data-form-step>
+          <legend>02　安裝需求</legend>
+          <div class="field">
+            <span>想安裝的項目（可複選）<em>*</em></span>
+            <div class="chips" data-required-group="services">
+              {serviceOptions.map((o) => (
+                <label class="chip"><input type="checkbox" name="services" value={o} /><span>{o}</span></label>
+              ))}
+            </div>
+          </div>
+          <label class="field">
+            <span>預算範圍</span>
+            <select name="budget">{budgets.map((b) => <option>{b}</option>)}</select>
+          </label>
+          <label class="field">
+            <span>需求說明</span>
+            <textarea name="message" rows="4" placeholder="例：想換電子後視鏡，後擋有貼深色隔熱紙，希望後鏡頭裝車外。"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset class="form__step" data-form-step>
+          <legend>03　聯絡方式與時間</legend>
+          <div class="field-row">
+            <label class="field">
+              <span>姓名／稱呼 <em>*</em></span>
+              <input name="name" required autocomplete="name" placeholder="例：王先生" />
+            </label>
+            <label class="field">
+              <span>手機 <em>*</em></span>
+              <input name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx-xxx-xxx" pattern="^09\d{2}-?\d{3}-?\d{3}$" />
+            </label>
+          </div>
+          <label class="field">
+            <span>LINE ID</span>
+            <input name="lineId" placeholder="方便用 LINE 聯絡可填" />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>施工地區 <em>*</em></span>
+              <select name="city" required data-city>
+                <option value="">請選擇縣市</option>
+                {Object.keys(districts).map((c) => <option>{c}</option>)}
+                <option value="其他">其他地區</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>行政區 <em>*</em></span>
+              <select name="district" required data-district disabled>
+                <option value="">請先選擇縣市</option>
+              </select>
+            </label>
+          </div>
+          <p class="form__warn" data-area-warn hidden>目前服務台北市、新北市、桃園市，其他地區請先 <a href={contact.lineHref} target="_blank" rel="noopener">LINE 詢問</a>。</p>
+          <div class="field-row">
+            <label class="field">
+              <span>施工地點</span>
+              <select name="place"><option>住家</option><option>公司</option><option>其他</option></select>
+            </label>
+            <label class="field">
+              <span>希望日期</span>
+              <input name="date" type="date" />
+            </label>
+          </div>
+          <div class="field">
+            <span>希望時段</span>
+            <div class="chips">
+              {['上午', '下午', '晚上', '都可以'].map((t) => (
+                <label class="chip"><input type="radio" name="time" value={t} /><span>{t}</span></label>
+              ))}
+            </div>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="consent" required />
+            <span>我同意 ZeroAuto 使用以上資料聯絡我並安排服務，資料不會提供給第三方。<em>*</em></span>
+          </label>
+        </fieldset>
+
+        <p class="form__error" data-form-error role="alert" hidden></p>
+
+        <div class="form__nav">
+          <button type="button" class="btn" data-prev hidden>上一步</button>
+          <button type="button" class="btn btn--primary" data-next>下一步<Icon name="arrow" /></button>
+          <button type="submit" class="btn btn--primary" data-submit hidden><span data-submit-label>送出預約</span><Icon name="arrow" /></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/booking.js';
+  </script>
+</Base>

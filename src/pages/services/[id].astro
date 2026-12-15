@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import Draft from '../../components/Draft.astro';
+import Icon from '../../components/Icon.astro';
+import { img } from '../../lib/images.js';
+import { services, works, contact } from '../../data/site.js';
+import { serviceDetails, serviceFaq } from '../../data/details.js';
+
+export function getStaticPaths() {
+  return services.map((s, i) => ({ params: { id: s.id }, props: { s, i } }));
+}
+const { s, i } = Astro.props;
+const d = serviceDetails[s.id];
+const related = works.filter((w) => w.service === s.id);
+const prev = services[(i - 1 + services.length) % services.length];
+const next = services[(i + 1) % services.length];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={`${s.title}｜服務項目｜ZeroAuto 立曄汽車科技`} description={`${s.title}：${s.items.join('、')}。${d.intro}`}>
+  <PageHero eyebrow={`${s.no} / 0${services.length}　${s.en}`} title={s.title} lead={s.lead} image={s.image} crumbs={[{ label: '服務項目', href: '/services/' }, { label: s.title }]}>
+    <div class="page-hero__actions" data-hero-fade>
+      <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />LINE 詢問{s.title}</a>
+      <a href={`${base}/contact/`} class="btn"><Icon name="form" />線上預約</a>
+    </div>
+  </PageHero>
+
+  <section class="section detail">
+    <div class="wrap detail__grid">
+      <aside class="detail__aside">
+        <p class="detail__no"><span>{s.no}</span> / 0{services.length}</p>
+        <nav class="detail__toc" aria-label="本頁內容">
+          <a href="#intro">服務說明</a>
+          <a href="#scenarios">適合您嗎</a>
+          <a href="#focus">施工重點</a>
+          <a href="#contents">服務內容</a>
+          {related.length > 0 && <a href="#works">相關案例</a>}
+          <a href="#faq">常見問題</a>
+        </nav>
+        {d.draft && <p class="detail__draft"><Draft text="此服務是否提供，與技師確認中" /></p>}
+      </aside>
+
+      <div class="detail__body">
+        <div id="intro" class="detail__block">
+          <p class="detail__intro" data-reveal>{d.intro}</p>
+        </div>
+
+        <div id="scenarios" class="detail__block">
+          <h2 class="detail__h" data-reveal>這些狀況，<br class="sp" />適合升級</h2>
+          <div class="scenarios">
+            {d.scenarios.map(([t, p], k) => (
+              <div class="scenario" data-reveal>
+                <span class="scenario__no">0{k + 1}</span>
+                <h3>{t}</h3>
+                <p>{p}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div id="focus" class="detail__block">
+          <h2 class="detail__h" data-reveal>我們的施工重點</h2>
+          <div class="focus">
+            <div class="media focus__media" data-parallax>
+              <Image src={img('works/mitsubishi-zinger/android-during-1.jpg')} alt="施工中" widths={[480, 900]} sizes="(max-width: 767px) 100vw, 40vw" />
+            </div>
+            <ol class="focus__list">
+              {d.focus.map((f) => <li data-reveal>{f}</li>)}
+            </ol>
+          </div>
+        </div>
+
+        <div id="contents" class="detail__block">
+          <h2 class="detail__h" data-reveal>服務內容</h2>
+          <ul class="contents">
+            {d.contents.map((c) => <li data-reveal>{c}<Draft show={d.draftContents?.includes(c) || s.draftItems?.some((x) => c.includes(x))} /></li>)}
+          </ul>
+        </div>
+
+        {related.length > 0 && (
+          <div id="works" class="detail__block">
+            <h2 class="detail__h" data-reveal>相關施工案例</h2>
+            <div class="works__list works__list--detail">{related.slice(0, 4).map((w) => <WorkCard w={w} />)}</div>
+          </div>
+        )}
+
+        <div id="faq" class="detail__block">
+          <h2 class="detail__h" data-reveal>常見問題</h2>
+          <div class="faq__list">
+            {serviceFaq.map((f) => (
+              <details class="qa" data-reveal>
+                <summary>{f.q}<i aria-hidden="true"></i></summary>
+                <p>{f.a}{f.draft && <Draft />}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager wrap" aria-label="其他服務">
+    <a href={`${base}/services/${prev.id}/`} class="pager__link"><span>上一項</span>{prev.no}　{prev.title}</a>
+    <a href={`${base}/services/${next.id}/`} class="pager__link pager__link--next"><span>下一項</span>{next.no}　{next.title}</a>
+  </nav>
+
+  <CtaBlock title={`想了解${s.title}，<br />先傳車款給我們。`} />
+</Base>

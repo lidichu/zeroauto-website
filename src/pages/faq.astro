@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import Draft from '../components/Draft.astro';
+import { faq, guides } from '../data/site.js';
+import { serviceFaq } from '../data/details.js';
+
+const groups = [
+  ['到府安裝', faq.slice(0, 3)],
+  ['費用與保固', faq.slice(3)],
+  ['施工與產品', serviceFaq],
+];
+---
+<Base title="常見問題｜ZeroAuto 立曄汽車科技" description="到府安裝需要什麼條件？施工多久？費用與保固怎麼算？ZeroAuto 常見問題與車主指南。">
+  <PageHero eyebrow="FAQ" title="先弄清楚，<br />再安心選擇" lead="整理車主最常問的問題。沒有找到答案，歡迎直接 LINE 問我們。" crumbs={[{ label: '常見問題' }]} />
+
+  <section class="section faq faq-page">
+    <div class="wrap faq__grid">
+      <aside>
+        <nav class="faq-nav">
+          {groups.map(([g], k) => <a href={`#faq-${k}`}>{g}</a>)}
+        </nav>
+        <div class="guides">
+          <p class="guides__title">車主指南<Draft text="文章撰寫中" /></p>
+          {guides.map((g) => <p class="guide"><span>{g.tag}</span>{g.title}</p>)}
+        </div>
+      </aside>
+      <div>
+        {groups.map(([g, list], k) => (
+          <div class="faq-group" id={`faq-${k}`}>
+            <h2 class="detail__h" data-reveal>{g}</h2>
+            <div class="faq__list">
+              {list.map((f) => (
+                <details class="qa" data-reveal>
+                  <summary>{f.q}<i aria-hidden="true"></i></summary>
+                  <p>{f.a}{f.draft && <Draft />}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBlock title="還有其他問題？<br />LINE 直接問我們。" />
+</Base>

@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../lib/images.js';
+const { before, after, alt = '' } = Astro.props;
+---
+<div class="ba" data-ba data-reveal>
+  <div class="ba__img ba__after"><Image src={img(after)} alt={`${alt} 完工`} widths={[640, 1000, 1400]} sizes="(max-width: 767px) 100vw, 70vw" /></div>
+  <div class="ba__img ba__before"><Image src={img(before)} alt={`${alt} 施工前`} widths={[640, 1000, 1400]} sizes="(max-width: 767px) 100vw, 70vw" /></div>
+  <span class="ba__label ba__label--before">施工前</span>
+  <span class="ba__label ba__label--after">完工</span>
+  <div class="ba__handle" data-ba-handle role="slider" tabindex="0" aria-label="施工前後比較" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+</div>

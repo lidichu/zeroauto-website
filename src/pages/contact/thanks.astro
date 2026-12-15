@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import mark from '../../assets/logo/zeroauto-mark-reverse.svg?raw';
+import { contact } from '../../data/site.js';
+import '../../styles/contact.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="預約已送出｜ZeroAuto 立曄汽車科技">
+  <section class="thanks">
+    <div class="thanks__inner">
+      <div class="thanks__mark" data-thanks-mark set:html={mark} />
+      <h1 data-reveal>預約已送出，謝謝您。</h1>
+      <p data-reveal>我們會盡快以電話或 LINE 與您聯繫，確認車款、方案、報價與到府施工時間。<br />方便的話，先加入 LINE 好友並傳送車內照片，可以讓我們更快給您建議。</p>
+      <p class="thanks__demo" data-demo hidden>示範模式：表單尚未串接 Google 試算表，這筆資料沒有真的送出。</p>
+      <div class="thanks__btns" data-reveal>
+        <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />加入 LINE {contact.lineId}</a>
+        <a href={`${base}/`} class="btn">回到首頁</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { gsap } from 'gsap';
+    if (new URLSearchParams(location.search).has('demo')) document.querySelector('[data-demo]').hidden = false;
+    const m = document.querySelector('[data-thanks-mark]');
+    gsap.timeline({ delay: 0.3 })
+      .from(m.querySelector('#z-dark'), { xPercent: -30, opacity: 0, duration: 0.7, ease: 'expo.out' })
+      .from(m.querySelector('#z-red'), { xPercent: 30, opacity: 0, duration: 0.7, ease: 'expo.out' }, '-=0.4');
+  </script>
+</Base>

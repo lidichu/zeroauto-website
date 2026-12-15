@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { works, services } from '../../data/site.js';
+
+const brands = [...new Set(works.map((w) => w.brand))];
+const usedServices = services.filter((s) => works.some((w) => w.service === s.id));
+// 每個品牌底下的車型與年份（給篩選器第二、三層用）
+const tree = {};
+for (const w of works) {
+  tree[w.brand] ??= {};
+  tree[w.brand][w.model] ??= [];
+  if (w.year && !tree[w.brand][w.model].includes(w.year)) tree[w.brand][w.model].push(w.year);
+}
+---
+<Base title="施工案例｜ZeroAuto 立曄汽車科技" description="ZeroAuto 到府安裝實績：電子後視鏡、行車記錄器、安卓主機、倒車顯影。依品牌、車型、年份查看實際安裝成果。">
+  <PageHero eyebrow="Works" title="看看您的車，<br />裝好的樣子" lead="選擇品牌與車型，查看實際到府安裝的成果。" crumbs={[{ label: '施工案例' }]} />
+
+  <section class="section works-page">
+    <div class="wrap">
+      <div class="filters" data-filters data-tree={JSON.stringify(tree)}>
+        <div class="filter-row">
+          <span class="filter-row__label">品牌</span>
+          <div class="filter-chips" data-filter="brand">
+            <button type="button" class="fchip is-active" data-value="">全部</button>
+            {brands.map((b) => <button type="button" class="fchip" data-value={b}>{b}</button>)}
+          </div>
+        </div>
+        <div class="filter-row" data-level="model" hidden>
+          <span class="filter-row__label">車型</span>
+          <div class="filter-chips" data-filter="model"></div>
+        </div>
+        <div class="filter-row" data-level="year" hidden>
+          <span class="filter-row__label">年份</span>
+          <div class="filter-chips" data-filter="year"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-row__label">服務</span>
+          <div class="filter-chips" data-filter="service">
+            <button type="button" class="fchip is-active" data-value="">全部</button>
+            {usedServices.map((s) => <button type="button" class="fchip" data-value={s.id}>{s.title}</button>)}
+          </div>
+        </div>
+        <p class="filters__count"><span data-count-shown>{works.length}</span> 組實裝案例</p>
+      </div>
+
+      <div class="works-grid" data-works-grid>
+        {works.map((w) => <WorkCard w={w} reveal={false} />)}
+      </div>
+      <p class="works-empty" data-works-empty hidden>這個條件目前還沒有案例，歡迎 LINE 詢問您的車款。</p>
+    </div>
+  </section>
+
+  <CtaBlock title="沒看到您的車款？<br />傳給我們評估看看。" />
+</Base>

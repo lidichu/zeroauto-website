@@ -1,0 +1,8 @@
+---
+// 「待確認」標記：SHOW_DRAFT_MARKS 為 false 時不顯示
+// 用法：<Draft />（一定顯示）或 <Draft show={條件} />（條件成立才顯示）
+import { SHOW_DRAFT_MARKS } from '../data/site.js';
+const { show, text = '待確認' } = Astro.props;
+const visible = 'show' in Astro.props ? Boolean(show) : true;
+---
+{SHOW_DRAFT_MARKS && visible && <span class="draft-mark">{text}</span>}

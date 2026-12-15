@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { img } from '../lib/images.js';
+import markFile from '../assets/logo/zeroauto-mark.svg';
+import { brand, contact } from '../data/site.js';
+const { title = '從一份需求開始，<br />用專業做好每個細節。' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="cta" data-cta>
+  <div class="cta__mask" style={`--mask:url(${markFile.src})`} data-cta-mask>
+    <Image src={img('works/toyota-corolla-cross/after-2.jpg')} alt="" widths={[800, 1400]} sizes="80vw" />
+  </div>
+  <div class="wrap cta__content">
+    <p class="cta__promise" data-reveal>{brand.promise}</p>
+    <h2 data-reveal set:html={title} />
+    <div class="cta__btns" data-reveal>
+      <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />LINE {contact.lineId}</a>
+      <a href={contact.phoneHref} class="btn"><Icon name="phone" />{contact.phone}</a>
+      <a href={`${base}/contact/`} class="btn"><Icon name="form" />線上預約</a>
+    </div>
+  </div>
+</section>
