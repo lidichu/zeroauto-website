@@ -27,16 +27,24 @@ npm run build      # 建置到 dist/
 
 ## 上架（GitHub Pages）
 
-1. 在 GitHub 建立 repo `zeroauto-website`，把這個資料夾推上去（main 分支）
-2. repo → Settings → Pages → Source 選 **GitHub Actions**
-3. 之後每次推送到 main，會自動建置並發布到 `https://<帳號>.github.io/zeroauto-website/`
+- 正式網址：https://zero-auto.com（www 會自動轉到這裡）
+- Repo：https://github.com/lidichu/zeroauto-website
+- 推送到 main 就會自動建置並發布，約 1 分鐘後更新
 
-### 換成自訂網域
+```bash
+git add -A
+git commit -m "說明這次改了什麼"
+git push
+```
 
-1. 網域商 DNS：`www` 設 CNAME 指向 `<帳號>.github.io`
-2. repo → Settings → Secrets and variables → Actions → Variables 新增 `CUSTOM_DOMAIN`，值填網域（例：`www.zeroauto.com.tw`）
-3. repo → Settings → Pages 填入同一個網域，勾選 Enforce HTTPS
-4. 重新執行部署（Actions → Deploy to GitHub Pages → Run workflow）
+### 網域設定紀錄
+
+| 位置 | 設定 |
+|---|---|
+| GoDaddy DNS | A（@）→ 185.199.108.153、185.199.109.153、185.199.110.153、185.199.111.153 |
+| GoDaddy DNS | CNAME（www）→ lidichu.github.io |
+| GitHub → Settings → Pages | Custom domain：zero-auto.com |
+| GitHub → Settings → Secrets and variables → Actions → Variables | CUSTOM_DOMAIN = zero-auto.com |
 
 ## 預約表單
 
