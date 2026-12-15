@@ -50,4 +50,4 @@ git push
 
 表單資料送到 Google Apps Script，寫入 Google 試算表並寄 Gmail 通知。
 收件程式與設定步驟在專案外的 `../google-apps-script/Code.gs`（含通知信箱，不放進公開 repo）。
-部署後把網址填到 `src/data/site.js` 的 `contact.formEndpoint`；未填時表單為示範模式，不會真的送出。
+收件網址設定在 `src/data/site.js` 的 `contact.formEndpoint`（2026-12-15 已串接）。

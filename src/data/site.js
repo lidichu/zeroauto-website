@@ -11,8 +11,8 @@ export const contact = {
   lineHref: 'https://line.me/R/ti/p/@826hpsrl',
   areas: ['台北市', '新北市', '桃園市'],
   hours: { text: '服務時間待提供', draft: true },
-  // 預約表單送出網址（Google Apps Script 部署後填入，見規劃書 6-6）
-  formEndpoint: '',
+  // 預約表單送出網址（Google Apps Script，收件程式見專案外的 google-apps-script/Code.gs）
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbyIlSmJtJEOlrlUmsPsMvlIpQfSPbMh8TliiyKSqepKz5HEv3bpHaSlevc_vrEZhkkQSg/exec',
 };
 
 export const brand = {
