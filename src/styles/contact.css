@@ -42,6 +42,7 @@
 .form__step legend { padding: 0; margin-bottom: 22px; font-family: var(--f-serif); font-size: var(--fs-h3); font-weight: 600; }
 .field { display: grid; gap: 8px; min-width: 0; }
 .field > span { font-size: .9rem; color: var(--text-2); }
+.field__hint { color: var(--muted); font-size: .84rem; line-height: 1.6; }
 .field em, .consent em { color: var(--red); font-style: normal; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .field input, .field select, .field textarea {

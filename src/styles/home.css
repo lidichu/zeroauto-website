@@ -171,6 +171,21 @@
   .work { flex: 0 0 78vw; scroll-snap-align: start; }
 }
 
+/* ---------- 車款說明 ---------- */
+.cars { padding-block: clamp(72px, 10vw, 140px); border-top: 1px solid var(--line); background: var(--bg-2); overflow: hidden; }
+.cars__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 6vw, 110px); align-items: end; }
+.cars__head { display: grid; gap: 22px; container-type: inline-size; }
+.cars__head h2 { font-size: min(var(--fs-h1), 13.2cqi); }
+.cars__text { display: grid; gap: 18px; max-width: 620px; color: var(--text-2); }
+.cars__text .btn { margin-top: 10px; }
+.cars__rows { display: grid; gap: 10px; margin-top: clamp(48px, 7vw, 96px); }
+.cars__note { margin-top: 28px; color: var(--muted); font-size: var(--fs-small); }
+.cars__track { gap: 0; animation-duration: 60s; }
+.cars__track--rev { animation-direction: reverse; }
+.cars__track span { padding-right: clamp(32px, 5vw, 80px); font-family: var(--f-en); font-size: clamp(2rem, 1rem + 4vw, 4.6rem); line-height: 1.35; letter-spacing: .04em; white-space: nowrap; color: rgba(236, 235, 232, .2); }
+.cars__track span:nth-child(4n + 2) { color: var(--red); opacity: .8; }
+@media (max-width: 767px) { .cars__grid { grid-template-columns: 1fr; } }
+
 /* ---------- 產品（淺色舞台） ---------- */
 .products { background: var(--paper); color: var(--ink); }
 .products .eyebrow, .products .section-head p { color: #5d5a58; }

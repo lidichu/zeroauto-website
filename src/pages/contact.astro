@@ -74,6 +74,7 @@ const serviceOptions = [...services.flatMap((s) => s.items), '不確定，想先
               <option value="">請選擇</option>
               {carBrands.map((b) => <option>{b}</option>)}
             </select>
+            <small class="field__hint">市面上的車款基本上都能處理。沒看到您的廠牌請選「其他」，並在車型填寫完整車名。</small>
           </label>
           <div class="field-row">
             <label class="field">

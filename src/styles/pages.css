@@ -69,6 +69,8 @@
 .focus__list li::before { content: '0' counter(f); font-family: var(--f-en); color: var(--red); font-size: .85rem; padding-top: 3px; }
 .contents { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
 .contents li { padding: 18px 0 18px 26px; border-bottom: 1px solid var(--line); position: relative; }
+.fit-note { margin-top: 32px; padding: 20px 24px; border-left: 2px solid var(--red); background: var(--bg-2); color: var(--text-2); }
+.fit-note strong { display: block; color: var(--text); font-weight: 500; }
 .contents li::before { content: ''; position: absolute; left: 0; top: 50%; width: 10px; height: 1px; background: var(--red); }
 .works__list--detail { grid-template-columns: repeat(2, 1fr); margin-top: 0; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-inline: 0 !important; max-width: none; }

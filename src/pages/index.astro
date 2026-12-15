@@ -7,6 +7,7 @@ import { img } from '../lib/images.js';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import WorkCard from '../components/WorkCard.astro';
 import CtaBlock from '../components/CtaBlock.astro';
+import CarCoverage from '../components/CarCoverage.astro';
 import { brand, contact, stats, services, craft, process, works, products, reviews, guides, faq } from '../data/site.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -102,7 +103,7 @@ const others = works.slice(1);
       <div class="section-head">
         <p class="eyebrow" data-reveal>Services</p>
         <h2 data-reveal>為您的車，找到合適的升級</h2>
-        <p data-reveal>依照車款、原車配備與使用習慣，規劃合適的設備與施工方式。</p>
+        <p data-reveal>不分廠牌，依照車款、原車配備與使用習慣，規劃合適的設備與施工方式。</p>
       </div>
       <div class="services__progress" aria-hidden="true"><span data-services-bar></span></div>
     </div>
@@ -178,6 +179,9 @@ const others = works.slice(1);
       <div class="more" data-reveal><a href={`${base}/works/`} class="btn">查看全部施工案例</a></div>
     </div>
   </section>
+
+  <!-- 車款說明：案例照片少，但能處理的車款很多 -->
+  <CarCoverage />
 
   <!-- 7. 精選產品（淺色舞台 + 聚光燈） -->
   <section class="section products" id="products">
