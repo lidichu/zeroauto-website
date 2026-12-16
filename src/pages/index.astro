@@ -8,7 +8,8 @@ import BeforeAfter from '../components/BeforeAfter.astro';
 import WorkCard from '../components/WorkCard.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import CarCoverage from '../components/CarCoverage.astro';
-import { brand, contact, stats, services, craft, process, works, products, reviews, guides, faq } from '../data/site.js';
+import Qa from '../components/Qa.astro';
+import { brand, contact, stats, services, craft, process, works, reviews, guides, homeFaq } from '../data/site.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const manifesto = '我們不以低價吸引您，也不推薦用不到的高價設備。先了解您的車與用車習慣，再給最適合的方案。';
@@ -183,35 +184,6 @@ const others = works.slice(1);
     </div>
   </section>
 
-  <!-- 7. 精選產品（淺色舞台 + 聚光燈） -->
-  <section class="section products" id="products">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow" data-reveal>Products</p>
-        <h2 data-reveal>精選電子後視鏡</h2>
-        <p data-reveal>依車款、後擋玻璃隔熱紙與使用需求，建議合適的鏡頭配置。</p>
-      </div>
-      <div class="products__list" data-snap>
-        {products.map((p) => (
-          <article class="product" data-spotlight data-reveal>
-            <div class="product__stage">
-              <Image src={img(p.image)} alt={`${p.name} ${p.title}`} widths={[480, 800]} sizes="(max-width: 767px) 82vw, 30vw" class="product__img" />
-            </div>
-            <div class="product__body">
-              <p class="product__name">{p.name}<Draft show={p.draft} text={p.draftNote} /></p>
-              <h3>{p.title}</h3>
-              <p class="product__sub">{p.sub}</p>
-              <dl class="product__specs">
-                {p.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-              </dl>
-              <a href={`${base}/products/${p.id}/`} class="link-arrow">查看產品介紹</a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- 8. 服務流程 -->
   <section class="section process" id="process">
     <div class="wrap process__grid">
@@ -268,12 +240,10 @@ const others = works.slice(1);
         </div>}
       </div>
       <div class="faq__list">
-        {faq.map((f) => (
-          <details class="qa" data-reveal>
-            <summary>{f.q}<i aria-hidden="true"></i></summary>
-            <p>{f.a}{f.draft && <Draft />}</p>
-          </details>
+        {homeFaq.map((f) => (
+          <Qa f={f} />
         ))}
+        <div class="more" data-reveal><a href={`${base}/faq/`} class="btn">查看全部問題</a></div>
       </div>
     </div>
   </section>

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Draft from '../components/Draft.astro';
-import { contact, services, SHOW_DRAFT_MARKS } from '../data/site.js';
+import { contact, services, vehicles, SHOW_DRAFT_MARKS } from '../data/site.js';
 import { districts, carBrands, budgets } from '../data/areas.js';
 import '../styles/contact.css';
 
@@ -51,6 +51,7 @@ const serviceOptions = [...services.flatMap((s) => s.items), '不確定，想先
         <div class="quote-note">
           <p class="quote-note__title">報價說明</p>
           <p>產品價格會因車款、年份、配備與市場價格而不同，實際費用以施工前確認的報價為準；您確認報價後，我們才安排施工。</p>
+          <p>報價已包含商品、安裝工資與到府服務費。確認預約後先付總金額 50% 訂金，餘款於安裝完成後支付。</p>
         </div>
       </aside>
 
@@ -74,7 +75,7 @@ const serviceOptions = [...services.flatMap((s) => s.items), '不確定，想先
               <option value="">請選擇</option>
               {carBrands.map((b) => <option>{b}</option>)}
             </select>
-            <small class="field__hint">市面上的車款基本上都能處理。沒看到您的廠牌請選「其他」，並在車型填寫完整車名。</small>
+            <small class="field__hint">市面上的車款基本上都能處理。沒看到您的廠牌請選「其他」，並在車型填寫完整車名。{vehicles.exclude}</small>
           </label>
           <div class="field-row">
             <label class="field">

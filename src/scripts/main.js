@@ -210,23 +210,6 @@ function initBeforeAfter() {
   });
 }
 
-/* ---------- 產品聚光燈 ---------- */
-function initSpotlight() {
-  $$('[data-spotlight]').forEach((card) => {
-    if (!isTouch) {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-        card.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
-      });
-    } else {
-      // 手機：捲動時光源自動掃過
-      const o = { x: 10 };
-      gsap.to(o, { x: 90, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true }, onUpdate: () => card.style.setProperty('--mx', o.x + '%') });
-    }
-  });
-}
-
 /* ---------- 流程進度線 ---------- */
 function initSteps() {
   const steps = $('[data-steps]');
@@ -395,7 +378,7 @@ function start() {
   initHoverReveal();
   initWorksFilter();
   initGallery();
-  // 會釘住畫面的區塊要最先建立，並依頁面順序（首頁：服務 → 品牌宣言；關於我們：品牌故事 → 經營理念），
+  // 會釘住畫面的區塊要最先建立，並依頁面順序（首頁：服務 → 品牌宣言），
   // 否則後面的捲動動畫會提早觸發
   initServices();
   initManifesto();
@@ -406,7 +389,6 @@ function start() {
   initCounters();
   initParallax();
   initBeforeAfter();
-  initSpotlight();
   initSteps();
   initCta();
   ScrollTrigger.refresh();

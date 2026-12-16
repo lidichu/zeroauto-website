@@ -4,14 +4,11 @@ import PageHero from '../components/PageHero.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import Draft from '../components/Draft.astro';
 import { faq, guides } from '../data/site.js';
-import { serviceFaq } from '../data/details.js';
+import Qa from '../components/Qa.astro';
 
-const groups = [
-  ...[...new Set(faq.map((f) => f.group))].map((g) => [g, faq.filter((f) => f.group === g)]),
-  ['施工與使用', serviceFaq],
-].filter(([, list]) => list.length);
+const groups = [...new Set(faq.map((f) => f.group))].map((g) => [g, faq.filter((f) => f.group === g)]);
 ---
-<Base title="常見問題｜ZeroAuto 立曄汽車科技" description="我的車款可以裝嗎？怎麼預約？會先報價嗎？會不會影響原車內裝？ZeroAuto 到府安裝常見問題。">
+<Base title="常見問題｜ZeroAuto 立曄汽車科技" description="場地需要什麼條件？費用怎麼算？要付訂金嗎？保固多久？ZeroAuto 到府安裝常見問題。">
   <PageHero eyebrow="FAQ" title="先弄清楚，<br />再安心選擇" lead="整理車主最常問的問題。沒有找到答案，歡迎直接 LINE 問我們。" crumbs={[{ label: '常見問題' }]} />
 
   <section class="section faq faq-page">
@@ -31,10 +28,7 @@ const groups = [
             <h2 class="detail__h" data-reveal>{g}</h2>
             <div class="faq__list">
               {list.map((f) => (
-                <details class="qa" data-reveal>
-                  <summary>{f.q}<i aria-hidden="true"></i></summary>
-                  <p>{f.a}{f.draft && <Draft />}</p>
-                </details>
+                <Qa f={f} />
               ))}
             </div>
           </div>

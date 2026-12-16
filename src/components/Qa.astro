@@ -1,0 +1,10 @@
+---
+// 一題常見問題：f.a 是段落陣列，裡面的陣列顯示成條列
+const { f } = Astro.props;
+---
+<details class="qa" data-reveal>
+  <summary>{f.q}<i aria-hidden="true"></i></summary>
+  <div class="qa__a">
+    {f.a.map((b) => (Array.isArray(b) ? <ul>{b.map((x) => <li>{x}</li>)}</ul> : <p>{b}</p>))}
+  </div>
+</details>

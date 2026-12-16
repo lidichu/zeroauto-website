@@ -10,5 +10,7 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: 'ignore',
+  // 精選產品頁已移除（2026-12-16），舊網址轉到服務項目
+  redirects: Object.fromEntries(['', '/s82a', '/s91a', '/s95b'].map((p) => [`/products${p}`, `${BASE.replace(/\/$/, '')}/services/`])),
   build: { format: 'directory' },
 });
