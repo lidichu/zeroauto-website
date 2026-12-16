@@ -51,7 +51,7 @@ const others = works.slice(1);
         <div class="section-head">
           <p class="eyebrow" data-reveal>Mobile Service</p>
           <h2 data-reveal>專業，不受地點限制</h2>
-          <p data-reveal>預約制到府安裝，服務台北市、新北市、桃園市。在您的住家或公司，就能完成設備升級，不用特地請假跑門市。</p>
+          <p data-reveal>預約制到府安裝，服務台北市、新北市、桃園市、基隆市。在您的住家或公司，就能完成設備升級，不用特地請假跑門市。</p>
         </div>
         <div class="media coverage__photo" data-reveal>
           <Image src={img('works/mitsubishi-zinger/android-during-3.jpg')} alt="技師在客戶指定的停車場進行到府安裝" widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 45vw" />
@@ -59,7 +59,7 @@ const others = works.slice(1);
         </div>
       </div>
       <div class="coverage__map" data-map>
-        <svg viewBox="0 0 420 440" class="map" role="img" aria-label="服務範圍：台北市、新北市、桃園市">
+        <svg viewBox="0 0 420 440" class="map" role="img" aria-label="服務範圍：台北市、新北市、桃園市、基隆市">
           <defs>
             <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="rgba(255,255,255,.12)" /></pattern>
           </defs>
@@ -68,6 +68,7 @@ const others = works.slice(1);
           <path class="map__area" data-area="0" d="M236 92 L292 70 L350 84 L392 128 L398 196 L372 262 L330 318 L286 360 L238 372 L214 334 L232 286 L214 246 L178 236 L166 196 L186 150 Z" />
           <path class="map__area map__area--city" data-area="1" d="M262 168 L298 156 L326 178 L328 214 L304 240 L270 236 L252 208 Z" />
           <path class="map__area" data-area="2" d="M60 196 L120 166 L166 196 L178 236 L214 246 L232 286 L214 334 L176 352 L124 340 L80 300 L52 252 Z" />
+          <path class="map__area map__area--city" data-area="3" d="M332 80 L350 84 L378 113 L362 132 L336 122 L322 100 Z" />
           <path class="map__route" data-route d="M118 272 C 170 262, 200 232, 230 214 S 276 200, 292 198" />
           <circle class="map__dot" cx="118" cy="272" r="5" />
           <circle class="map__dot map__dot--end" cx="292" cy="198" r="7" />
@@ -75,6 +76,7 @@ const others = works.slice(1);
             <text x="300" y="300" data-label="0">新北市</text>
             <text x="274" y="206" class="map__label--city" data-label="1">台北市</text>
             <text x="98" y="250" data-label="2">桃園市</text>
+            <text x="364" y="80" class="map__label--city" data-label="3">基隆市</text>
           </g>
         </svg>
         <p class="map__note">示意圖・實際服務範圍以預約確認為準</p>

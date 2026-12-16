@@ -141,15 +141,15 @@ function initManifesto() {
 function initMap() {
   const map = $('[data-map]');
   if (!map) return;
-  // 桃園 → 新北 → 台北 依序亮起，接著路線從桃園畫到台北
+  // 桃園 → 新北 → 台北 → 基隆 依序亮起，接著路線從桃園畫到台北
   const tl = gsap.timeline({ scrollTrigger: { trigger: map, start: 'top 75%', end: 'bottom 60%', scrub: 0.8 } });
-  [2, 0, 1].forEach((n, k) => {
+  [2, 0, 1, 3].forEach((n, k) => {
     const area = $(`[data-area="${n}"]`, map);
     tl.call(() => area.classList.toggle('is-on', tl.scrollTrigger ? tl.scrollTrigger.direction > 0 : true), null, k * 0.5 + 0.01)
       .from(`[data-label="${n}"]`, { opacity: 0, y: 10, duration: 0.4 }, k * 0.5);
   });
-  tl.fromTo('[data-route]', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'none' }, 1.4)
-    .from('.map__dot--end', { scale: 0, transformOrigin: 'center', duration: 0.3 }, 2.3);
+  tl.fromTo('[data-route]', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'none' }, 1.9)
+    .from('.map__dot--end', { scale: 0, transformOrigin: 'center', duration: 0.3 }, 2.8);
 }
 
 /* ---------- 數字跳動 ---------- */
