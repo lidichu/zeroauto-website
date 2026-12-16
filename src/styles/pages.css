@@ -157,8 +157,8 @@
 
 .chapters { position: relative; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); }
 .chapters__inner { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 110px); padding-block: var(--section); }
-.chapters__head { display: grid; gap: 22px; align-content: start; }
-.chapters__head h2 { font-size: var(--fs-h1); }
+.chapters__head { container-type: inline-size; display: grid; gap: 22px; align-content: start; }
+.chapters__head h2 { font-size: min(var(--fs-h1), 13cqi); }
 .chapters__count { font-family: var(--f-en); color: var(--muted); font-size: 1rem; }
 .chapters__count span { font-size: 3.6rem; color: var(--red); line-height: 1; }
 .chapters__list { display: grid; gap: 0; }

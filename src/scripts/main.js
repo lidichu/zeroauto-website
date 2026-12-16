@@ -131,7 +131,7 @@ function initManifesto() {
     gsap.to(split.chars, {
       opacity: 1, stagger: 0.1, ease: 'none',
       scrollTrigger: desktop
-        ? { trigger: '[data-manifesto]', start: 'top top', end: '+=120%', pin: true, scrub: 0.6 }
+        ? { trigger: '[data-manifesto]', start: 'center center', end: '+=120%', pin: true, scrub: 0.6 }
         : { trigger: el, start: 'top 75%', end: 'bottom 40%', scrub: 0.6 },
     });
   });
@@ -165,12 +165,13 @@ function initCounters() {
 function initServices() {
   const track = $('[data-services-track]');
   if (!track) return;
-  mm.add('(min-width: 768px)', () => {
+  // 斷點與 home.css 一致；用底部對齊，視窗再矮也先保住卡片完整
+  mm.add('(min-width: 768px) and (min-height: 400px)', () => {
     const dist = () => track.scrollWidth - innerWidth;
     gsap.to(track, {
       x: () => -dist(), ease: 'none',
       scrollTrigger: {
-        trigger: '[data-services]', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true,
+        trigger: '[data-services]', start: 'bottom bottom', end: () => `+=${dist()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true,
         onUpdate: (st) => gsap.set('[data-services-bar]', { scaleX: st.progress }),
       },
     });

@@ -42,6 +42,7 @@
 .manifesto__text { font-family: var(--f-serif); font-size: clamp(1.7rem, 1rem + 3.2vw, 3.6rem); font-weight: 600; line-height: 1.55; letter-spacing: 0.06em; max-width: 22em; }
 .manifesto__text .char { color: var(--text); display: inline !important; } /* inline 才會套用中文標點避頭尾 */
 .js .manifesto__text .char { opacity: 0.14; }
+@media (min-width: 768px) and (max-height: 560px) { .manifesto .eyebrow { margin-bottom: 18px; } .manifesto__text { font-size: clamp(1.7rem, 7.6vh, 2.4rem); } }
 
 /* ---------- 到府服務 ---------- */
 .coverage__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
@@ -83,9 +84,12 @@
 
 /* ---------- 服務（水平捲動） ---------- */
 .services { padding-top: var(--section); padding-bottom: clamp(64px, 8vw, 120px); overflow: hidden; }
-@media (min-width: 768px) {
+/* 桌機版這一區會釘住畫面再水平捲動，所以標題＋卡片必須放得進視窗高度。
+   斷點要和 main.js 的 initServices 一致（min-height: 400px）。 */
+@media (min-width: 768px) and (min-height: 400px) {
   .services { min-height: 100vh; padding-top: calc(var(--header-h) + 24px); padding-bottom: 40px; display: flex; flex-direction: column; justify-content: center; }
   .services .section-head { margin-bottom: clamp(28px, 4vh, 48px); }
+  .services .section-head, .services .section-head p { max-width: none; }
   .services__progress { margin-bottom: clamp(28px, 4vh, 48px); }
   .svc__media { aspect-ratio: 16 / 8; }
   .svc__body { padding: 22px 24px 26px; gap: 10px; }
@@ -110,14 +114,38 @@
 .svc__items li { padding: 3px 12px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 0.82rem; color: var(--text-2); }
 .svc .link-arrow { margin-top: auto; }
 
-@media (max-width: 767px) {
+/* 視窗較矮（筆電、Windows 縮放 125%）：縮小標題與圖片高度 */
+@media (min-width: 768px) and (min-height: 400px) and (max-height: 940px) {
+  .services { padding-top: calc(var(--header-h) + 16px); padding-bottom: 24px; }
+  .services .section-head { gap: 12px; margin-bottom: 24px; }
+  .services .section-head h2 { font-size: clamp(1.7rem, 5.4vh, 3rem); }
+  .services__progress { margin-bottom: 30px; }
+  .svc { width: clamp(360px, 32vw, 460px); }
+  .svc__media { aspect-ratio: auto; height: clamp(120px, 22vh, 210px); }
+  .svc__body { padding: 18px 22px 20px; gap: 8px; }
+}
+/* 視窗很矮（Windows 縮放 150% 等）：卡片改成左圖右文 */
+@media (min-width: 768px) and (min-height: 400px) and (max-height: 760px) {
+  .svc { width: clamp(660px, 50vw, 720px); flex-direction: row; }
+  .svc__media { width: 42%; height: auto; flex: none; }
+  .svc__media img { position: absolute; inset: 0; }
+}
+@media (min-width: 768px) and (min-height: 400px) and (max-height: 540px) {
+  .services { padding-top: calc(var(--header-h) + 10px); padding-bottom: 14px; }
+  .services .section-head { margin-bottom: 12px; }
+  .services .section-head p { display: none; }
+  .services__progress { margin-bottom: 26px; }
+}
+
+@media (max-width: 767px), (max-height: 399px) {
   .services__head { display: block; }
   .services__progress { display: none; }
   .services__viewport { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .services__viewport::-webkit-scrollbar { display: none; }
   .services__track { padding-bottom: 8px; }
-  .svc { width: 82vw; scroll-snap-align: center; }
+  .svc { scroll-snap-align: center; }
 }
+@media (max-width: 767px) { .svc { width: 82vw; } }
 
 /* ---------- 施工工藝 ---------- */
 .craft__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 110px); }
