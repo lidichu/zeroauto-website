@@ -83,8 +83,9 @@ const serviceOptions = [...services.flatMap((s) => s.items), '不確定，想先
               <input name="carModel" required placeholder="例：Corolla Cross" />
             </label>
             <label class="field">
-              <span>年份</span>
-              <input name="carYear" inputmode="numeric" placeholder="例：2021" />
+              <span>年份 <em>*</em></span>
+              <input name="carYear" required inputmode="numeric" placeholder="例：2021" />
+              <small class="field__hint">請以行照上的出廠年份為主。</small>
             </label>
           </div>
         </fieldset>
