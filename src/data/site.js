@@ -9,8 +9,8 @@ export const SHOW_DRAFT_MARKS = false;
 export const visible = (list) => (SHOW_DRAFT_MARKS ? list : list.filter((x) => !x.draft));
 
 export const contact = {
-  phone: '0987-791725',
-  phoneHref: 'tel:+886987791725',
+  phone: '0972-282902',
+  phoneHref: 'tel:+886972282902',
   lineId: '@826hpsrl',
   lineHref: 'https://line.me/R/ti/p/@826hpsrl',
   areas: ['台北市', '新北市', '桃園市', '基隆市'],
