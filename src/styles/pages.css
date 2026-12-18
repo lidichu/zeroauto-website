@@ -225,7 +225,11 @@
 .product__name { font-family: var(--f-en); font-size: 1.9rem; color: var(--red-deep); line-height: 1.1; }
 .product h3 { font-size: 1.05rem; }
 .product__sub { color: #6b6866; font-size: .9rem; }
-.product__price { margin-top: 4px; font-size: .86rem; font-weight: 600; color: var(--red-deep); }
+.product__cover { position: absolute; inset: 0; z-index: 1; }
+.product__price { position: relative; z-index: 2; justify-self: start; margin-top: 4px; font-size: .86rem; font-weight: 600; color: var(--red-deep); text-decoration: underline; text-underline-offset: 3px; }
+.product__price:hover { color: var(--red); }
+.compare__table td:last-child a { text-decoration: underline; text-underline-offset: 3px; }
+.compare__table td:last-child a:hover { color: var(--red-deep); }
 .product .link-arrow { color: var(--ink); margin-top: 6px; }
 .credit { margin-top: 18px; font-size: .76rem; color: var(--muted); }
 .products--page .credit { color: #8a8785; }
