@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import PriceNote from '../../components/PriceNote.astro';
+import Gallery from '../../components/Gallery.astro';
+import Qa from '../../components/Qa.astro';
+import Icon from '../../components/Icon.astro';
+import { img } from '../../lib/images.js';
+import { contact, serviceFaq } from '../../data/site.js';
+import { products, groups, priceNote, imageCredit } from '../../data/products.js';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const g = groups.find((x) => x.id === p.group);
+const others = products.filter((x) => x.group === p.group && x.id !== p.id);
+const gallery = [1, 2, 3, 4].map((n) => `products/${p.id}/g${n}.webp`);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={`快譯通 ${p.name} ${p.title}｜到府安裝｜ZeroAuto`} description={`快譯通 abee ${p.name} ${p.title}。${p.tagline}ZeroAuto 到府安裝，服務台北市、新北市、桃園市、基隆市。價格請 LINE 私訊。`}>
+  <section class="pd-hero">
+    <div class="wrap pd-hero__grid">
+      <div class="pd-hero__copy">
+        <nav class="crumbs" aria-label="導覽路徑" data-hero-fade>
+          <a href={`${base}/`}>首頁</a><a href={`${base}/products/`}>產品</a><span>{p.name}</span>
+        </nav>
+        <p class="pd-hero__brand" data-hero-fade>快譯通 abee｜{g.title}</p>
+        <p class="pd-hero__name" data-split-title>{p.name}</p>
+        <h1 data-hero-fade>{p.title}</h1>
+        <p class="pd-hero__sub" data-hero-fade>{p.tagline}</p>
+        <div class="page-hero__actions" data-hero-fade>
+          <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />{priceNote.button}</a>
+          <a href={`${base}/contact/`} class="btn"><Icon name="form" />線上預約</a>
+        </div>
+      </div>
+      <div class="pd-hero__stage" data-hero-fade>
+        <Image src={img(`products/${p.id}/main.webp`)} alt={`快譯通 ${p.name} 產品圖`} widths={[640, 1000]} sizes="(max-width: 1023px) 100vw, 50vw" loading="eager" class="product__img" />
+      </div>
+    </div>
+  </section>
+
+  <PriceNote />
+
+  <section class="section pd-for">
+    <div class="wrap pd-for__grid">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>For You</p>
+        <h2 data-reveal>適合這樣的您</h2>
+      </div>
+      <ul class="pd-for__list">
+        {p.forWho.map((t, k) => <li data-reveal><span>0{k + 1}</span>{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section pd-features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Features</p>
+        <h2 data-reveal>產品特色</h2>
+      </div>
+      <div class="features">
+        {p.features.map(([t, txt], k) => (
+          <div class="feature" data-reveal>
+            <span class="feature__no">0{k + 1}</span>
+            <h3>{t}</h3>
+            <p>{txt}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section pd-gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Gallery</p>
+        <h2 data-reveal>原廠介紹</h2>
+        <p data-reveal>點圖可放大。</p>
+      </div>
+      <Gallery images={gallery} label={`快譯通 ${p.name}`} />
+      <p class="credit">{imageCredit}</p>
+    </div>
+  </section>
+
+  <section class="section pd-specs">
+    <div class="wrap pd-specs__grid">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Specifications</p>
+        <h2 data-reveal>規格</h2>
+        <p data-reveal>規格以原廠公告為準。</p>
+      </div>
+      <dl class="spec-table" data-reveal>
+        {p.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section pd-install">
+    <div class="wrap pd-for__grid">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Installation</p>
+        <h2 data-reveal>到府安裝說明</h2>
+      </div>
+      <ul class="pd-for__list pd-install__list">
+        <li data-reveal><span>01</span>依車款規劃鏡頭位置與走線</li>
+        <li data-reveal><span>02</span>線材沿飾板隱藏收納</li>
+        <li data-reveal><span>03</span>完工確認錄影、畫面與 WiFi 連線，教您手機 App 操作</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <div class="wrap faq__grid">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>FAQ</p>
+        <h2 data-reveal>常見問題</h2>
+      </div>
+      <div class="faq__list">
+        {serviceFaq.map((f) => <Qa f={f} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section pd-others">
+    <div class="wrap">
+      <h2 class="detail__h" data-reveal>其他{g.title}</h2>
+      <div class="pd-others__list">
+        {others.map((o) => (
+          <a href={`${base}/products/${o.id}/`} class="pd-other" data-reveal>
+            <div class="pd-other__img"><Image src={img(`products/${o.id}/main.webp`)} alt={`快譯通 ${o.name}`} widths={[300]} sizes="120px" class="product__img" /></div>
+            <div><p class="product__name">{o.name}</p><p>{o.tagline}</p></div>
+          </a>
+        ))}
+        <a href={`${base}/products/#compare`} class="pd-other pd-other--compare" data-reveal><p>8 款比較表</p><span class="link-arrow">怎麼選</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBlock title={`${p.name} 到府安裝，<br />先傳車款給我們。`} />
+</Base>

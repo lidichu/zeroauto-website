@@ -1,0 +1,18 @@
+---
+// 產品頁共用價格區塊：不寫價格，請客人 LINE 私訊
+import Icon from './Icon.astro';
+import { contact } from '../data/site.js';
+import { priceNote } from '../data/products.js';
+---
+<section class="price-note">
+  <div class="wrap">
+    <div class="price-note__box" data-reveal>
+      <div class="price-note__copy">
+        <p class="price-note__title">{priceNote.title}</p>
+        <p>{priceNote.text}</p>
+        <p class="price-note__inc">報價一次包含：{priceNote.includes.map((t) => <span>{t}</span>)}</p>
+      </div>
+      <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />{priceNote.button}</a>
+    </div>
+  </div>
+</section>

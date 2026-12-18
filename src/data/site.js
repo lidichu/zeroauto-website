@@ -166,6 +166,7 @@ export const serviceFaq = faq.filter((f) => f.service);
 export const nav = [
   { label: '關於我們', href: '/about/' },
   { label: '服務項目', href: '/services/' },
+  { label: '產品', href: '/products/' },
   { label: '施工案例', href: '/works/' },
   { label: '常見問題', href: '/faq/' },
 ];

@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import PriceNote from '../../components/PriceNote.astro';
+import { img } from '../../lib/images.js';
+import { products, groups, compareCols, howToChoose, priceNote, imageCredit } from '../../data/products.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const typeOf = (p) => groups.find((g) => g.id === p.group).title;
+const cell = (p, k) => (k === 'type' ? typeOf(p) + (p.id === 's91a' ? '（三鏡頭）' : '') : k === 'price' ? priceNote.short : p.compare[k]);
+---
+<Base title="快譯通電子後視鏡與行車記錄器｜到府安裝｜ZeroAuto 立曄汽車科技" description="快譯通 abee 經銷商。S95B、S95C、S91A、S82A、S72A、S71B 電子後視鏡與 V92AGH、V83GH 行車記錄器，到府安裝，服務台北市、新北市、桃園市、基隆市。價格請 LINE 私訊。">
+  <PageHero eyebrow="Products" title="快譯通電子後視鏡<br class='sp' />與行車記錄器" lead="ZeroAuto 是快譯通 abee 經銷商。挑好款式，我們到府安裝；價格請加 LINE 私訊，有驚喜價。" crumbs={[{ label: '產品' }]} />
+
+  {groups.map((g) => (
+    <section class="section products products--page" id={g.id}>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>{g.en}</p>
+          <h2 data-reveal>{g.title}<span class="products__count">{products.filter((p) => p.group === g.id).length} 款</span></h2>
+          <p data-reveal>{g.lead}</p>
+        </div>
+        <div class="products__list">
+          {products.filter((p) => p.group === g.id).map((p) => (
+            <a class="product" href={`${base}/products/${p.id}/`} data-reveal>
+              <div class="product__stage">
+                <Image src={img(`products/${p.id}/main.webp`)} alt={`快譯通 ${p.name} ${p.title}`} widths={[480, 800]} sizes="(max-width: 767px) 84vw, (max-width: 1023px) 45vw, 30vw" class="product__img" />
+              </div>
+              <div class="product__body">
+                <p class="product__name">{p.name}</p>
+                <h3>{p.title}</h3>
+                <p class="product__sub">{p.tagline}</p>
+                <p class="product__price">{priceNote.short}</p>
+                <span class="link-arrow">查看介紹</span>
+              </div>
+            </a>
+          ))}
+        </div>
+        <p class="credit">{imageCredit}</p>
+      </div>
+    </section>
+  ))}
+
+  <section class="section choose" id="choose">
+    <div class="wrap choose__grid">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>How to Choose</p>
+        <h2 data-reveal>怎麼選？</h2>
+        <p data-reveal>先想想這幾個問題，還是拿不定主意，把車款傳給我們，我們幫您建議。</p>
+      </div>
+      <div class="choose__list">
+        {howToChoose.map(([q, a], k) => (
+          <div class="choose__item" data-reveal>
+            <span>0{k + 1}</span>
+            <div><h3>{q}</h3><p>{a}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section compare" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Compare</p>
+        <h2 data-reveal>8 款比較表</h2>
+      </div>
+      <div class="compare__scroll" data-reveal>
+        <table class="compare__table">
+          <thead>
+            <tr><th>型號</th>{compareCols.map(([, label]) => <th>{label}</th>)}</tr>
+          </thead>
+          <tbody>
+            {products.map((p) => (
+              <tr><th><a href={`${base}/products/${p.id}/`}>{p.name}</a></th>{compareCols.map(([k]) => <td>{cell(p, k)}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="compare__note">手機可左右滑動查看。產品規格與保固以原廠公告為準。</p>
+    </div>
+  </section>
+
+  <PriceNote />
+
+  <CtaBlock title="不確定哪一款適合？<br />傳車款給我們建議。" />
+</Base>

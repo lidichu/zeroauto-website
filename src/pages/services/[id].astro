@@ -80,6 +80,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             {d.contents.map((c) => <li data-reveal>{c}<Draft show={d.draftContents?.includes(c) || s.draftItems?.some((x) => c.includes(x))} /></li>)}
           </ul>
           <p class="fit-note" data-reveal><strong>適用車款</strong>{vehicles.short}{vehicles.exclude}</p>
+          {s.id === 'vision' && (
+            <div class="service-products" data-reveal>
+              <p>電子後視鏡與行車記錄器，我們是快譯通 abee 經銷商，8 款可選。</p>
+              <a href={`${base}/products/`} class="link-arrow">看適合的型號</a>
+            </div>
+          )}
         </div>
 
         {related.length > 0 && (
