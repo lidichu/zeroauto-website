@@ -49,6 +49,7 @@ const canonical = new URL(current, Astro.site).href;
       '@context': 'https://schema.org', '@type': 'AutomotiveBusiness', name: brand.name,
       telephone: '+886-972-282902', areaServed: contact.areas,
       description: '預約制到府汽車影音與車用電子安裝服務',
+      url: 'https://zero-auto.com/', sameAs: contact.social.map((x) => x.href),
     })} />
   </head>
   <body>
@@ -87,6 +88,9 @@ const canonical = new URL(current, Astro.site).href;
           <a href={contact.phoneHref} class="menu__contact">{contact.phone}</a>
           <a href={contact.lineHref} class="menu__contact" target="_blank" rel="noopener">LINE {contact.lineId}</a>
           <p class="menu__area">到府服務：{contact.areas.join('・')}</p>
+          <div class="social menu__social">
+            {contact.social.map((x) => <a href={x.href} class="social__link" target="_blank" rel="noopener" aria-label={x.label}><Icon name={x.name} /></a>)}
+          </div>
         </div>
       </div>
     </div>
@@ -100,6 +104,9 @@ const canonical = new URL(current, Astro.site).href;
         <div class="site-footer__brand">
           <div class="site-footer__logo" set:html={logoStacked} />
           <p class="site-footer__slogan">{brand.slogan}</p>
+          <div class="social site-footer__social">
+            {contact.social.map((x) => <a href={x.href} class="social__link" target="_blank" rel="noopener" aria-label={x.label}><Icon name={x.name} /></a>)}
+          </div>
         </div>
         <div class="site-footer__col">
           <p class="eyebrow">Contact</p>

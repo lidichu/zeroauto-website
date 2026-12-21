@@ -13,6 +13,10 @@ export const contact = {
   phoneHref: 'tel:+886972282902',
   lineId: '@826hpsrl',
   lineHref: 'https://line.me/R/ti/p/@826hpsrl',
+  social: [
+    { name: 'facebook', label: 'Facebook 粉絲專頁', href: 'https://www.facebook.com/profile.php?id=61597589672688' },
+    { name: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/zeroauto1993/' },
+  ],
   areas: ['台北市', '新北市', '桃園市', '基隆市'],
   hours: { text: '服務時間待提供', draft: true },
   // 預約表單送出網址（Google Apps Script，收件程式見專案外的 google-apps-script/Code.gs）

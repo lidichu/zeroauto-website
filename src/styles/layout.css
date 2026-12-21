@@ -81,3 +81,11 @@
   .mobile-bar__btn svg { width: 20px; height: 20px; }
   .mobile-bar__btn--line { background: var(--red); border-color: var(--red); color: #fff; }
 }
+
+/* 社群連結（2026-12-21） */
+.social { display: flex; gap: 12px; }
+.social__link { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 50%; color: var(--text-2); transition: color .3s, border-color .3s, background .3s; }
+.social__link svg { width: 20px; height: 20px; }
+.social__link:hover { color: #fff; border-color: var(--red); background: var(--red); }
+.site-footer__social { margin-top: 28px; }
+.menu__social { margin-top: 20px; }
