@@ -21,8 +21,8 @@ const mem256 = '支援32GB～256GB Micro SD記憶卡，需使用規格在U3、A2
 const mem128 = '支援32GB～128GB Micro SD記憶卡，需使用規格在U3、A2以上的記憶卡，卡片規格持續性寫入至少要30MB/s 以上。';
 const featSpeed = ['測速與科技執法提醒', '區分隧道內外與平面高架，提前提示執法路段'];
 const featCabinRear = ['車內型後鏡頭', '裝於後擋玻璃內側，維護單純不受氣候影響'];
-const featOutRear = ['車外型後鏡頭', '無懼深色隔熱紙，防水無遮擋'];
-const featSplit = ['分離式鏡頭彈性安裝', '前鏡頭採獨立分離式設計，確保最佳拍攝視角。'];
+const featOutRear = ['車外型後鏡頭', '無懼深色隔熱紙，防水設計，視野不受遮擋'];
+const featSplit = ['分離式鏡頭彈性安裝', '前鏡頭採獨立分離式設計，確保最佳拍攝視角'];
 
 export const products = [
   {

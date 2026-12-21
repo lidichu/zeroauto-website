@@ -84,6 +84,7 @@ export const services = [
     lead: '從細節提升車內質感。',
     items: ['氣氛燈', '車內照明', '車用電子配件'],
     image: 'works/honda-v59gh/after-1.jpg',
+    listImage: 'works/honda-accord/during-5.jpg', // 服務項目頁專用（2026-12-21 依 Word 2.0）
   },
 ];
 

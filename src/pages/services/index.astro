@@ -16,14 +16,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <ul class="svc-list" data-hover-reveal>
         {services.map((s) => (
           <li class="svc-row" data-reveal>
-            <a href={`${base}/services/${s.id}/`} data-hover-img={img(s.image).src}>
+            <a href={`${base}/services/${s.id}/`} data-hover-img={img(s.listImage || s.image).src}>
               <span class="svc-row__no">{s.no}</span>
               <span class="svc-row__title">{s.title}<Draft show={s.draft} /></span>
               <span class="svc-row__en">{s.en}</span>
               <span class="svc-row__items">{s.items.join('・')}</span>
               <span class="svc-row__arrow" aria-hidden="true">→</span>
             </a>
-            <div class="svc-row__thumb media"><Image src={img(s.image)} alt="" widths={[600]} sizes="90vw" /></div>
+            <div class="svc-row__thumb media"><Image src={img(s.listImage || s.image)} alt="" widths={[600]} sizes="90vw" /></div>
           </li>
         ))}
       </ul>
