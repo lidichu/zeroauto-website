@@ -70,6 +70,7 @@ export const workGallery = {
     area: '', before: ['android-before-1', 'android-before-2', 'camera-before-1'], during: ['android-during-1', 'android-during-2', 'android-during-3'],
     after: ['android-after-1', 'android-after-2', 'camera-after-1', 'camera-after-2', 'camera-after-3'],
   },
+  'honda-accord': { area: '', during: ['during-1', 'during-2', 'during-3', 'during-4', 'during-5', 'during-6', 'during-7'] },
   'toyota-corolla-cross': { area: '', after: ['after-1', 'after-2', 'after-3', 'after-4'] },
   'toyota-camry': { area: '', after: ['after-1', 'after-2', 'after-3', 'after-4'] },
   'honda-v59gh': { area: '', after: ['after-1', 'after-2', 'after-3'] },

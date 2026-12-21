@@ -315,3 +315,8 @@
   .spec-table div { grid-template-columns: 96px 1fr; }
   .price-note__box .btn { width: 100%; justify-content: center; }
 }
+
+/* 案例影片（2026-12-21） */
+.work-video__frame { margin: 24px 0 0; max-width: 760px; }
+.work-video__frame video { display: block; width: 100%; aspect-ratio: 1014 / 726; background: #000; border-radius: var(--radius); object-fit: contain; }
+.work-video__frame figcaption { margin-top: 12px; color: var(--muted); font-size: .88rem; }

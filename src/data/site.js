@@ -108,6 +108,13 @@ export const works = [
     note: '原車 CD 音響升級為安卓大螢幕，並整合倒車顯影畫面。',
   },
   {
+    slug: 'honda-accord', brand: 'HONDA', brandZh: '本田', model: 'Accord', year: '',
+    items: ['遙控上鎖後視鏡自動收折'], product: '', service: 'electronics',
+    cover: 'works/honda-accord/during-3.jpg',
+    video: { src: 'works/honda-accord/mirror-fold.mp4', title: '遙控上鎖，後視鏡自動收折' },
+    note: '遙控上鎖時，左右後視鏡自動收折。拆下門板接線，完工後門板復原。',
+  },
+  {
     slug: 'toyota-corolla-cross', brand: 'TOYOTA', brandZh: '豐田', model: 'Corolla Cross', year: '',
     items: ['電子後視鏡'], product: '快譯通 S86', service: 'vision',
     cover: 'works/toyota-corolla-cross/after-2.jpg',
