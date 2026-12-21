@@ -22,12 +22,12 @@
 .site-header__logo { display: block; width: clamp(128px, 12vw, 168px); }
 .site-header__logo svg { width: 100%; height: auto; }
 .site-nav { display: flex; gap: clamp(20px, 2.4vw, 40px); }
-.site-nav__link { position: relative; font-size: 0.92rem; letter-spacing: 0.12em; color: var(--text-2); transition: color 0.3s; padding-block: 6px; }
+.site-nav__link { position: relative; font-size: 1rem; letter-spacing: 0.12em; color: var(--text-2); transition: color 0.3s; padding-block: 6px; }
 .site-nav__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--red); transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease); }
 .site-nav__link:hover { color: var(--text); }
 .site-nav__link:hover::after { transform: scaleX(1); transform-origin: left; }
 .site-header__cta { display: flex; align-items: center; gap: 14px; }
-.btn--sm { min-height: 42px; padding: 0 20px; font-size: 0.86rem; }
+.btn--sm { min-height: 42px; padding: 0 20px; font-size: .92rem; }
 
 .menu-btn { display: none; width: 44px; height: 44px; position: relative; }
 .menu-btn span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--text); transition: transform 0.5s var(--ease), top 0.5s var(--ease); }
@@ -46,7 +46,7 @@
 .menu__nav { display: grid; gap: 6px; }
 .menu__link { display: flex; align-items: baseline; gap: 20px; font-family: var(--f-serif); font-size: clamp(1.9rem, 1.2rem + 3vw, 3.4rem); font-weight: 600; line-height: 1.35; color: var(--text); transition: color 0.3s; }
 .menu__link:hover { color: var(--red); }
-.menu__no { font-family: var(--f-en); font-size: 0.8rem; letter-spacing: 0.2em; color: var(--muted); }
+.menu__no { font-family: var(--f-en); font-size: .88rem; letter-spacing: 0.2em; color: var(--muted); }
 .menu__aside { display: grid; gap: 12px; align-content: center; }
 .menu__contact { font-family: var(--f-en); font-size: 1.3rem; }
 .menu__area { color: var(--text-2); }
@@ -56,10 +56,10 @@
 .site-footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; }
 .site-footer__logo { width: 150px; margin-bottom: 24px; }
 .site-footer__slogan { color: var(--text-2); font-family: var(--f-serif); }
-.site-footer__col { display: grid; gap: 10px; align-content: start; color: var(--text-2); font-size: 0.94rem; }
+.site-footer__col { display: grid; gap: 10px; align-content: start; color: var(--text-2); font-size: 1rem; }
 .site-footer__col a:hover { color: var(--text); }
 .site-footer__col .eyebrow { margin-bottom: 8px; }
-.site-footer__bottom { display: flex; justify-content: space-between; gap: 16px; margin-top: 72px; padding-block: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; flex-wrap: wrap; }
+.site-footer__bottom { display: flex; justify-content: space-between; gap: 16px; margin-top: 72px; padding-block: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; flex-wrap: wrap; }
 
 /* ---------- 手機底部固定列 ---------- */
 .mobile-bar { display: none; }
