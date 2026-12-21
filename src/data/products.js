@@ -56,7 +56,7 @@ export const products = [
     forWho: ['後擋隔熱紙透光佳的車主', '追求最頂規4K畫質的人'],
     features: [
       ['頂級高畫質', '前鏡頭4K後鏡頭2K細節完美呈現'],
-      ['11.88吋全屏觸控', '超大視野取代傳統後視鏡，支援倒車顯影輔助線'],
+      ['11.88吋全屏觸控', '超大視野取代傳統後視鏡'],
       featCabinRear,
       featSpeed,
     ],
@@ -70,7 +70,7 @@ export const products = [
       ['主機尺寸重量', '289 × 37.5 × 72 mm，約 390g'],
       ['原廠保固', '主機三年（後鏡頭三年）'],
     ],
-    compare: { res: '前 4K／後 2K', screen: '11.88 吋全屏觸控', front: '一體式', rear: '車內型', reverse: '有（含輔助線）', cabin: '—', sensor: 'SONY STARVIS 2', aperture: '前 F1.7／後 F1.5', card: '32–256GB', warranty: '主機、後鏡頭 3 年' },
+    compare: { res: '前 4K／後 2K', screen: '11.88 吋全屏觸控', front: '一體式', rear: '車內型', reverse: '—', cabin: '—', sensor: 'SONY STARVIS 2', aperture: '前 F1.7／後 F1.5', card: '32–256GB', warranty: '主機、後鏡頭 3 年' },
     alt: ['WiFi＋手機 App', 'Sony STARVIS 2 夜視', '全屏觸控螢幕', '車內型後鏡頭'],
   },
   {
@@ -109,7 +109,7 @@ export const products = [
       featSpeed,
     ],
     specs: [
-      ['顯示螢幕', '11.26" IPS 彩色液晶螢幕'],
+      ['顯示螢幕', '11.6" IPS 彩色液晶螢幕'],
       ['影像解析度', '前後鏡頭 Quad HD 2K / 30fps'],
       ['影像感光元件', 'SONY STARVIS II 675 星光級高感光感應器'],
       ['光圈', '前鏡頭 F1.5 / 後鏡頭 F1.5'],
@@ -118,7 +118,7 @@ export const products = [
       ['主機尺寸重量', '285 × 40 × 74 mm，約 390g'],
       ['原廠保固', '主機三年（後鏡頭三年）'],
     ],
-    compare: { res: '前 2K／後 2K', screen: '11.26 吋', front: '分離式', rear: '車內型', reverse: '—', cabin: '—', sensor: 'SONY STARVIS 2（675）', aperture: '前 F1.5／後 F1.5', card: '32–128GB', warranty: '主機、後鏡頭 3 年' },
+    compare: { res: '前 2K／後 2K', screen: '11.6 吋', front: '分離式', rear: '車內型', reverse: '—', cabin: '—', sensor: 'SONY STARVIS 2（675）', aperture: '前 F1.5／後 F1.5', card: '32–128GB', warranty: '主機、後鏡頭 3 年' },
     alt: ['WiFi＋手機 App', '分離式鏡頭設計', 'Sony STARVIS 2 夜視', '全屏觸控螢幕'],
   },
   {
@@ -227,7 +227,7 @@ export const compareTables = [
     group: 'mirror', title: '電子後視鏡比較表',
     cols: [
       ['res', '畫質'], ['screen', '螢幕'], ['front', '前鏡頭'], ['rear', '後鏡頭'],
-      ['reverse', '倒車顯影'], ['cabin', '車內鏡頭'], ['sensor', '感光元件'], ['aperture', '光圈'],
+      ['cabin', '車內鏡頭'], ['sensor', '感光元件'], ['aperture', '光圈'],
       ['card', '記憶卡'], ['warranty', '原廠保固'], ['price', '價格'],
     ],
   },
