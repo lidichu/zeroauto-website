@@ -19,7 +19,7 @@ const others = products.filter((x) => x.group === p.group && x.id !== p.id);
 const gallery = [1, 2, 3, 4].map((n) => `products/${p.id}/g${n}.webp`);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title={`快譯通 ${p.name} ${p.title}｜到府安裝｜ZeroAuto`} description={`快譯通 abee ${p.name} ${p.title}。${p.tagline}ZeroAuto 到府安裝，服務台北市、新北市、桃園市、基隆市。價格請 LINE 私訊。`}>
+<Base image={`products/${p.id}/main.webp`} imageAlt={`快譯通 ${p.name} ${p.title}`} crumbName={`快譯通 ${p.name}`} title={`快譯通 ${p.name} ${p.title}｜到府安裝｜ZeroAuto`} description={`快譯通 abee ${p.name} ${p.title}。${p.tagline}ZeroAuto 到府安裝，服務台北市、新北市、桃園市、基隆市。價格請 LINE 私訊。`}>
   <section class="pd-hero">
     <div class="wrap pd-hero__grid">
       <div class="pd-hero__copy">
@@ -36,7 +36,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
       </div>
       <div class="pd-hero__stage" data-hero-fade>
-        <Image src={img(`products/${p.id}/main.webp`)} alt={`快譯通 ${p.name} 產品圖`} widths={[640, 1000]} sizes="(max-width: 1023px) 100vw, 50vw" loading="eager" class="product__img" />
+        <Image src={img(`products/${p.id}/main.webp`)} alt={`快譯通 ${p.name} ${p.title}`} widths={[640, 1000]} sizes="(max-width: 1023px) 100vw, 50vw" loading="eager" class="product__img" />
       </div>
     </div>
   </section>

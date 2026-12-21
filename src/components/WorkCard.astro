@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <a class="work" href={`${base}/works/${w.slug}/`} data-reveal={reveal ? '' : undefined}
    data-brand={w.brand} data-model={w.model} data-year={w.year} data-service={w.service}>
-  <div class="media work__media"><Image src={img(w.cover)} alt={`${w.brand} ${w.model} ${w.items.join('、')}`} widths={[400, 700]} sizes="(max-width: 767px) 78vw, 25vw" /></div>
+  <div class="media work__media"><Image src={img(w.cover)} alt={`${w.brand} ${w.model} ${w.items.join('、')}安裝`} widths={[400, 700]} sizes="(max-width: 767px) 78vw, 25vw" /></div>
   <p class="work__car">{w.brand} {w.model}{w.year && <span>｜{w.year}</span>}<Draft show={w.draft} text="車型待補" /></p>
   <p class="work__items">{[...w.items, w.product].filter(Boolean).join('・')}</p>
   <p class="work__note">{w.note}</p>

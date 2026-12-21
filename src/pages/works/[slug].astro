@@ -26,7 +26,7 @@ const next = works[(i + 1) % works.length];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const name = `${w.brand} ${w.model}`.trim();
 ---
-<Base title={`${name} ${w.items.join('＋')}｜施工案例｜ZeroAuto`} description={`${w.brandZh} ${w.model} 到府安裝 ${w.items.join('、')}${w.product ? `（${w.product}）` : ''}。${w.note}`}>
+<Base image={w.cover} imageAlt={`${name} ${w.items.join('、')}`} crumbName={name} title={`${name} ${w.items.join('＋')}｜施工案例｜ZeroAuto`} description={`${w.brandZh} ${w.model} 到府安裝 ${w.items.join('、')}${w.product ? `（${w.product}）` : ''}。${w.note}`}>
   <PageHero eyebrow={`${w.brandZh}　${w.year || ''}`} title={name} lead={w.note} image={w.cover} crumbs={[{ label: '施工案例', href: '/works/' }, { label: name }]} />
 
   <section class="section work-detail">
@@ -44,7 +44,7 @@ const name = `${w.brand} ${w.model}`.trim();
       {w.before && w.after && (
         <div class="work-detail__ba">
           <h2 class="detail__h" data-reveal>施工前後比較</h2>
-          <BeforeAfter before={w.before} after={w.after} alt={name} />
+          <BeforeAfter before={w.before} after={w.after} alt={`${name} ${w.items.join('、')}安裝`} />
         </div>
       )}
 
@@ -67,7 +67,7 @@ const name = `${w.brand} ${w.model}`.trim();
             <p class="eyebrow">{en}</p>
             <h2 class="detail__h">{label}<span class="stage__count">{list.length} 張</span></h2>
           </div>
-          <Gallery images={list.map(path)} label={`${name} ${label}`} />
+          <Gallery images={list.map(path)} label={`${name} ${w.items.join('、')}${label}`} />
         </div>
       ))}
     </div>

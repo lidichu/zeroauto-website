@@ -7,7 +7,7 @@ import { img } from '../lib/images.js';
 import { brand, contact } from '../data/site.js';
 import { about } from '../data/details.js';
 ---
-<Base title="關於我們｜ZeroAuto 立曄汽車科技" description="ZeroAuto 立曄汽車科技：專業、細心、值得信賴的到府汽車影音與車用電子整合服務品牌。">
+<Base image="works/mitsubishi-zinger/android-during-3.jpg" title="關於我們｜ZeroAuto 立曄汽車科技" description="ZeroAuto 立曄汽車科技：專業、細心、值得信賴的到府汽車影音與車用電子整合服務品牌。">
   <PageHero eyebrow="About ZeroAuto" title="每一次升級，<br />都是一份信任的託付。" lead={brand.slogan} image="works/mitsubishi-zinger/android-during-3.jpg" crumbs={[{ label: '關於我們' }]} />
 
   <section class="section about-intro">
@@ -22,7 +22,7 @@ import { about } from '../data/details.js';
   <section class="section story">
     <div class="wrap story__grid">
       <div class="media story__media" data-parallax>
-        <Image src={img('works/toyota-corolla-cross/after-3.jpg')} alt="電子後視鏡安裝細節" widths={[480, 900]} sizes="(max-width: 767px) 100vw, 45vw" />
+        <Image src={img('works/toyota-corolla-cross/after-3.jpg')} alt="Toyota Corolla Cross 電子後視鏡安裝細節" widths={[480, 900]} sizes="(max-width: 767px) 100vw, 45vw" />
       </div>
       <div class="story__text">
         {about.story.map((t) => <p data-reveal>{t}</p>)}

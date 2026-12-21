@@ -7,19 +7,63 @@ import Icon from '../components/Icon.astro';
 import logoH from '../assets/logo/zeroauto-logo-horizontal-reverse.svg?raw';
 import logoStacked from '../assets/logo/zeroauto-logo-stacked-reverse.svg?raw';
 import mark from '../assets/logo/zeroauto-mark-reverse.svg?raw';
-import { contact, brand, nav } from '../data/site.js';
+import { getImage } from 'astro:assets';
+import { img } from '../lib/images.js';
+import { contact, brand, nav, services } from '../data/site.js';
 
 const {
   title = `${brand.name}｜雙北・桃園・基隆 到府汽車影音與車用電子安裝`,
   description = 'ZeroAuto 立曄汽車科技，專注汽車影音設備與車用電子整合服務。不分廠牌，預約制到府安裝，服務台北市、新北市、桃園市、基隆市：電子後視鏡、行車記錄器、安卓主機、倒車顯影、360 環景、汽車音響。',
   isHome = false,
   noindex = false,
+  image = 'works/toyota-corolla-cross/after-2.jpg', // 分享預覽圖（src/assets 下的路徑）
+  imageAlt = '',
+  crumbName = '',  // 麵包屑最後一層的名稱，預設取標題「｜」前的文字
+  schema = [],     // 各頁額外的結構化資料
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = `${base}/`;
 const href = (h) => (h.startsWith('#') ? (isHome ? h : `${home}${h}`) : h.startsWith('/') ? `${base}${h}` : h);
 const current = Astro.url.pathname;
 const canonical = new URL(current, Astro.site).href;
+
+// 分享預覽圖：1200×630 JPG
+const og = await getImage({ src: img(image), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const ogUrl = new URL(og.src, Astro.site).href;
+const siteUrl = new URL(home, Astro.site).href;
+
+// 結構化資料：店家（服務範圍型，無門市）
+const bizId = `${siteUrl}#business`;
+const business = {
+  '@context': 'https://schema.org', '@type': 'AutomotiveBusiness', '@id': bizId,
+  name: brand.name, alternateName: 'ZeroAuto', url: siteUrl,
+  logo: new URL(`${base}/logo.png`, Astro.site).href,
+  image: new URL((await getImage({ src: img('works/toyota-corolla-cross/after-2.jpg'), width: 1200, format: 'jpg' })).src, Astro.site).href,
+  telephone: '+886-972-282902',
+  description: '預約制到府汽車影音與車用電子安裝服務，不分廠牌。服務台北市、新北市、桃園市、基隆市，沒有門市。',
+  areaServed: contact.areas.map((a) => ({ '@type': 'City', name: a })),
+  knowsAbout: ['電子後視鏡安裝', '行車記錄器安裝', '安卓主機安裝', '倒車顯影', '360 環景', '汽車音響', '電動尾門'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog', name: '到府安裝服務',
+    itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, url: new URL(`${base}/services/${s.id}/`, Astro.site).href } })),
+  },
+  sameAs: contact.social.map((x) => x.href),
+};
+
+// 結構化資料：麵包屑（依網址自動產生）
+const sectionNames = { services: '服務項目', works: '施工案例', products: '產品', about: '關於我們', faq: '常見問題', contact: '預約諮詢' };
+const segs = current.slice(base.length).split('/').filter(Boolean);
+const crumbs = [{ name: '首頁', url: siteUrl }];
+segs.forEach((s, i) => {
+  const url = new URL(`${base}/${segs.slice(0, i + 1).join('/')}/`, Astro.site).href;
+  const last = i === segs.length - 1;
+  crumbs.push({ name: last && i > 0 ? (crumbName || title.split('｜')[0]) : (sectionNames[s] || s), url });
+});
+const breadcrumb = segs.length && !noindex ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+} : null;
+const ld = [business, breadcrumb, ...schema].filter(Boolean);
 ---
 <!doctype html>
 <html lang="zh-Hant-TW" class="no-js">
@@ -37,6 +81,10 @@ const canonical = new URL(current, Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content={imageAlt || title} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" />
@@ -45,12 +93,7 @@ const canonical = new URL(current, Astro.site).href;
       if ('scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
       try { if (sessionStorage.getItem('za-intro')) document.documentElement.classList.add('intro-seen'); } catch (e) {}
     </script>
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'AutomotiveBusiness', name: brand.name,
-      telephone: '+886-972-282902', areaServed: contact.areas,
-      description: '預約制到府汽車影音與車用電子安裝服務',
-      url: 'https://zero-auto.com/', sameAs: contact.social.map((x) => x.href),
-    })} />
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   </head>
   <body>
     <!-- 載入畫面：Z 字 LOGO 組合（只在第一次進站播放） -->

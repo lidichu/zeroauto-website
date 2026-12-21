@@ -21,7 +21,7 @@ const prev = services[(i - 1 + services.length) % services.length];
 const next = services[(i + 1) % services.length];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title={`${s.title}｜服務項目｜ZeroAuto 立曄汽車科技`} description={`${s.title}：${s.items.join('、')}。${d.intro}`}>
+<Base image={s.image} imageAlt={`${s.title}到府安裝`} crumbName={s.title} schema={[{ '@context': 'https://schema.org', '@type': 'Service', name: `${s.title}到府安裝`, serviceType: s.items.join('、'), description: d.intro, provider: { '@id': new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/#business`, Astro.site).href }, areaServed: ['台北市', '新北市', '桃園市', '基隆市'].map((a) => ({ '@type': 'City', name: a })) }]} title={`${s.title}｜服務項目｜ZeroAuto 立曄汽車科技`} description={`${s.title}：${s.items.join('、')}。${d.intro}`}>
   <PageHero eyebrow={`${s.no} / 0${services.length}　${s.en}`} title={s.title} lead={s.lead} image={s.image} crumbs={[{ label: '服務項目', href: '/services/' }, { label: s.title }]}>
     <div class="page-hero__actions" data-hero-fade>
       <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />LINE 詢問{s.title}</a>
@@ -66,7 +66,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <h2 class="detail__h" data-reveal>我們的施工重點</h2>
           <div class="focus">
             <div class="media focus__media" data-parallax>
-              <Image src={img('works/mitsubishi-zinger/android-during-1.jpg')} alt="施工中" widths={[480, 900]} sizes="(max-width: 767px) 100vw, 40vw" />
+              <Image src={img('works/mitsubishi-zinger/android-during-1.jpg')} alt={`${s.title}到府安裝施工中`} widths={[480, 900]} sizes="(max-width: 767px) 100vw, 40vw" />
             </div>
             <ol class="focus__list">
               {d.focus.map((f) => <li data-reveal>{f}</li>)}

@@ -29,7 +29,7 @@ const others = works.slice(1);
       <h1 class="hero__title" data-split>
         <span>專注細節，</span><span>讓每一次升級<br class="sp" />都值得信賴。</span>
       </h1>
-      <p class="hero__sub" data-hero-fade>汽車影音與車用電子整合・預約制到府安裝・{contact.areas.join(' / ')}</p>
+      <p class="hero__sub" data-hero-fade>電子後視鏡・行車記錄器・安卓主機<span class="hero__sep">｜</span><br class="sp" />預約制到府安裝・{contact.areas.join(' / ')}</p>
       <div class="hero__ctas" data-hero-fade>
         <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />LINE 預約到府安裝</a>
         <a href={`${base}/contact/`} class="btn"><Icon name="form" />線上填寫預約</a>
@@ -101,7 +101,7 @@ const others = works.slice(1);
       <div class="section-head">
         <p class="eyebrow" data-reveal>Services</p>
         <h2 data-reveal>為您的車，找到合適的升級</h2>
-        <p data-reveal>不分廠牌，依照車款、原車配備與使用習慣，規劃合適的設備與施工方式。</p>
+        <p data-reveal>不分廠牌，電子後視鏡、行車記錄器、安卓主機、倒車顯影、360 環景、電動尾門都能到府安裝。依照車款、原車配備與使用習慣，規劃合適的設備與施工方式。</p>
       </div>
       <div class="services__progress" aria-hidden="true"><span data-services-bar></span></div>
     </div>
@@ -110,7 +110,7 @@ const others = works.slice(1);
         {services.map((s) => (
           <article class="svc" id={`svc-${s.id}`}>
             <div class="svc__media media">
-              <Image src={img(s.image)} alt={s.title} widths={[480, 800]} sizes="(max-width: 767px) 82vw, 30vw" />
+              <Image src={img(s.image)} alt={`${s.title}到府安裝`} widths={[480, 800]} sizes="(max-width: 767px) 82vw, 30vw" />
             </div>
             <div class="svc__body">
               <p class="svc__no">{s.no}<span>{s.en}</span></p>
@@ -134,14 +134,14 @@ const others = works.slice(1);
         <div class="section-head">
           <p class="eyebrow" data-reveal>Craftsmanship</p>
           <h2 data-reveal>看不見的地方，<br />也做好。</h2>
-          <p data-reveal>線路配置、設備固定、施工細節、內裝保護。把每個細節做好，是我們對品質最基本的堅持。</p>
+          <p data-reveal>安裝電子後視鏡、行車記錄器或安卓主機，線路配置、設備固定、施工細節、內裝保護都同樣重要。把每個細節做好，是我們對品質最基本的堅持。</p>
         </div>
       </div>
       <div class="craft__list">
         {craft.map((c, i) => (
           <figure class="craft__item">
             <div class="media craft__media" data-parallax>
-              <Image src={img(c.image)} alt={c.title} widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 50vw" />
+              <Image src={img(c.image)} alt={`汽車影音安裝施工：${c.title}`} widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 50vw" />
             </div>
             <figcaption>
               <span class="craft__no">0{i + 1}</span>
@@ -160,9 +160,9 @@ const others = works.slice(1);
       <div class="section-head">
         <p class="eyebrow" data-reveal>Works</p>
         <h2 data-reveal>升級之後，每天用得到的改變</h2>
-        <p data-reveal>拖曳中間的把手，看看施工前後的差別。</p>
+        <p data-reveal>實際到府安裝案例。拖曳中間的把手，看看施工前後的差別。</p>
       </div>
-      <BeforeAfter before={featured.before} after={featured.after} alt={`${featured.brand} ${featured.model}`} />
+      <BeforeAfter before={featured.before} after={featured.after} alt={`${featured.brand} ${featured.model} ${featured.items.join('、')}安裝`} />
       <div class="ba__caption">
         <div>
           <p class="work__car">{featured.brand} {featured.model}<span>｜{featured.year}</span></p>

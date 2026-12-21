@@ -6,9 +6,11 @@ import Draft from '../components/Draft.astro';
 import { faq, guides } from '../data/site.js';
 import Qa from '../components/Qa.astro';
 
+const flat = (a) => a.map((x) => (Array.isArray(x) ? x.join('、') : x)).join('\n');
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: flat(f.a) } })) };
 const groups = [...new Set(faq.map((f) => f.group))].map((g) => [g, faq.filter((f) => f.group === g)]);
 ---
-<Base title="常見問題｜ZeroAuto 立曄汽車科技" description="場地需要什麼條件？費用怎麼算？要付訂金嗎？保固多久？ZeroAuto 到府安裝常見問題。">
+<Base schema={[faqSchema]} title="常見問題｜ZeroAuto 立曄汽車科技" description="場地需要什麼條件？費用怎麼算？要付訂金嗎？保固多久？ZeroAuto 到府安裝常見問題。">
   <PageHero eyebrow="FAQ" title="先弄清楚，<br />再安心選擇" lead="整理車主最常問的問題。沒有找到答案，歡迎直接 LINE 問我們。" crumbs={[{ label: '常見問題' }]} />
 
   <section class="section faq faq-page">
