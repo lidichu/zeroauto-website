@@ -6,10 +6,9 @@ import CtaBlock from '../../components/CtaBlock.astro';
 import PriceNote from '../../components/PriceNote.astro';
 import { img } from '../../lib/images.js';
 import { contact } from '../../data/site.js';
-import { products, groups, compareCols, howToChoose, priceNote, imageCredit } from '../../data/products.js';
+import { products, groups, compareTables, howToChoose, priceNote, imageCredit } from '../../data/products.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const typeOf = (p) => groups.find((g) => g.id === p.group).title;
-const cell = (p, k) => (k === 'type' ? typeOf(p) + (p.id === 's91a' ? '（三鏡頭）' : '') : k === 'price' ? priceNote.short : p.compare[k]);
+const cell = (p, k) => (k === 'price' ? priceNote.short : p.compare[k]);
 ---
 <Base title="快譯通電子後視鏡與行車記錄器｜到府安裝｜ZeroAuto 立曄汽車科技" description="快譯通 abee 經銷商。S95B、S95C、S91A、S82A、S72A、S71B 電子後視鏡與 V92AGH、V83GH 行車記錄器，到府安裝，服務台北市、新北市、桃園市、基隆市。價格請 LINE 私訊。">
   <PageHero eyebrow="Products" title="快譯通電子後視鏡<br class='sp' />與行車記錄器" lead="ZeroAuto 是快譯通 abee 經銷商。挑好款式，我們到府安裝；價格請加 LINE 私訊，有驚喜價。" crumbs={[{ label: '產品' }]} />
@@ -66,20 +65,25 @@ const cell = (p, k) => (k === 'type' ? typeOf(p) + (p.id === 's91a' ? '（三鏡
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-reveal>Compare</p>
-        <h2 data-reveal>8 款比較表</h2>
+        <h2 data-reveal>規格比較表</h2>
       </div>
-      <div class="compare__scroll" data-reveal>
-        <table class="compare__table">
-          <thead>
-            <tr><th>型號</th>{compareCols.map(([, label]) => <th>{label}</th>)}</tr>
-          </thead>
-          <tbody>
-            {products.map((p) => (
-              <tr><th><a href={`${base}/products/${p.id}/`}>{p.name}</a></th>{compareCols.map(([k]) => <td>{k === 'price' ? <a href={contact.lineHref} target="_blank" rel="noopener">{cell(p, k)}</a> : cell(p, k)}</td>)}</tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {compareTables.map((t) => (
+        <div class="compare__block" id={`compare-${t.group}`}>
+          <h3 class="compare__title" data-reveal>{t.title}</h3>
+          <div class="compare__scroll" data-reveal>
+            <table class="compare__table">
+              <thead>
+                <tr><th>型號</th>{products.filter((p) => p.group === t.group).map((p) => <th><a href={`${base}/products/${p.id}/`}>{p.name}</a></th>)}</tr>
+              </thead>
+              <tbody>
+                {t.cols.map(([k, label]) => (
+                  <tr class={k === 'price' ? 'compare__price' : undefined}><th>{label}</th>{products.filter((p) => p.group === t.group).map((p) => <td>{k === 'price' ? <a href={contact.lineHref} target="_blank" rel="noopener">{cell(p, k)}</a> : cell(p, k)}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
       <p class="compare__note">手機可左右滑動查看。產品規格與保固以原廠公告為準。</p>
     </div>
   </section>

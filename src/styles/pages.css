@@ -228,8 +228,6 @@
 .product__cover { position: absolute; inset: 0; z-index: 1; }
 .product__price { position: relative; z-index: 2; justify-self: start; margin-top: 4px; font-size: .86rem; font-weight: 600; color: var(--red-deep); text-decoration: underline; text-underline-offset: 3px; }
 .product__price:hover { color: var(--red); }
-.compare__table td:last-child a { text-decoration: underline; text-underline-offset: 3px; }
-.compare__table td:last-child a:hover { color: var(--red-deep); }
 .product .link-arrow { color: var(--ink); margin-top: 6px; }
 .credit { margin-top: 18px; font-size: .76rem; color: var(--muted); }
 .products--page .credit { color: #8a8785; }
@@ -249,12 +247,18 @@
 
 .compare { border-top: 1px solid var(--line); }
 .compare__scroll { overflow-x: auto; }
-.compare__table { width: 100%; min-width: 980px; border-collapse: collapse; }
-.compare__table th, .compare__table td { padding: 16px 14px; border-bottom: 1px solid var(--line); text-align: left; font-size: .9rem; vertical-align: top; }
-.compare__table thead th { color: var(--muted); font-weight: 400; font-size: .8rem; letter-spacing: .06em; border-bottom-color: var(--red); white-space: nowrap; }
-.compare__table tbody th { font-family: var(--f-en); font-size: 1.3rem; font-weight: 400; white-space: nowrap; }
-.compare__table tbody th a:hover { color: var(--red); }
-.compare__table td:last-child { color: var(--red); white-space: nowrap; }
+.compare__table { width: 100%; min-width: 900px; border-collapse: collapse; table-layout: fixed; }
+.compare__table th, .compare__table td { padding: 14px 14px; border-bottom: 1px solid var(--line); text-align: left; font-size: .9rem; vertical-align: top; }
+.compare__table thead th { font-family: var(--f-en); font-size: 1.35rem; font-weight: 400; border-bottom-color: var(--red); white-space: nowrap; }
+.compare__table thead th:first-child { color: var(--muted); font-family: inherit; font-size: .8rem; letter-spacing: .06em; vertical-align: bottom; }
+.compare__table thead th a:hover { color: var(--red); }
+.compare__table tbody th { width: 120px; color: var(--muted); font-weight: 400; font-size: .82rem; letter-spacing: .04em; white-space: nowrap; }
+.compare__table thead th:first-child { width: 120px; }
+.compare__price td a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.compare__price td a:hover { color: var(--red-deep); }
+#compare-dashcam .compare__table { min-width: 560px; max-width: 760px; }
+.compare__block + .compare__block { margin-top: 64px; }
+.compare__title { font-size: 1.25rem; margin-bottom: 16px; }
 .compare__note { margin-top: 18px; color: var(--muted); font-size: .82rem; }
 
 .price-note { padding: clamp(40px, 5vw, 64px) 0; border-bottom: 1px solid var(--line); }

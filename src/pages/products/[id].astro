@@ -134,7 +134,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <div><p class="product__name">{o.name}</p><p>{o.tagline}</p></div>
           </a>
         ))}
-        <a href={`${base}/products/#compare`} class="pd-other pd-other--compare" data-reveal><p>8 款比較表</p><span class="link-arrow">怎麼選</span></a>
+        <a href={`${base}/products/#compare-${p.group}`} class="pd-other pd-other--compare" data-reveal><p>{p.group === 'mirror' ? '電子後視鏡比較表' : '行車記錄器比較表'}</p><span class="link-arrow">看比較</span></a>
       </div>
     </div>
   </section>
