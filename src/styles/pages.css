@@ -320,3 +320,15 @@
 .work-video__frame { margin: 24px 0 0; max-width: 760px; }
 .work-video__frame video { display: block; width: 100%; aspect-ratio: 1014 / 726; background: #000; border-radius: var(--radius); object-fit: contain; }
 .work-video__frame figcaption { margin-top: 12px; color: var(--muted); font-size: .96rem; }
+
+/* 案例狀況（2026-12-22） */
+.case-story { margin-bottom: clamp(64px, 9vw, 120px); }
+.case-story__item { display: grid; grid-template-columns: 200px 1fr; gap: 20px clamp(24px, 4vw, 64px); padding: 32px 0; border-top: 1px solid var(--line); }
+.case-story__item:last-child { border-bottom: 1px solid var(--line); }
+.case-story__date { color: var(--muted); font-size: .96rem; }
+.case-story__date span { display: block; margin-top: 4px; color: var(--text); font-family: var(--f-serif); font-size: 1.2rem; font-weight: 600; }
+.case-story dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(24px, 4vw, 56px); margin: 0; }
+.case-story dt { margin-bottom: 8px; color: var(--red); font-size: .92rem; letter-spacing: .08em; }
+.case-story dd { margin: 0; }
+@media (max-width: 1023px) { .case-story__item { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .case-story dl { grid-template-columns: 1fr; } }

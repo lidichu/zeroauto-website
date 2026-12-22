@@ -7,13 +7,14 @@ import Gallery from '../../components/Gallery.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import Draft from '../../components/Draft.astro';
 import { works, services, SHOW_DRAFT_MARKS } from '../../data/site.js';
-import { workGallery } from '../../data/details.js';
+import { workGallery, workStories } from '../../data/details.js';
 
 export function getStaticPaths() {
   return works.map((w, i) => ({ params: { slug: w.slug }, props: { w, i } }));
 }
 const { w, i } = Astro.props;
 const g = workGallery[w.slug] || {};
+const stories = workStories[w.slug] || [];
 const path = (n) => `works/${w.slug}/${n}.jpg`;
 const stages = [
   ['施工前', 'Before', g.before],
@@ -26,20 +27,35 @@ const next = works[(i + 1) % works.length];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const name = `${w.brand} ${w.model}`.trim();
 ---
-<Base image={w.cover} imageAlt={`${name} ${w.items.join('、')}`} crumbName={name} title={`${name} ${w.items.join('＋')}｜施工案例｜ZeroAuto`} description={`${w.brandZh} ${w.model} 到府安裝 ${w.items.join('、')}${w.product ? `（${w.product}）` : ''}。${w.note}`}>
+<Base image={w.cover} imageAlt={`${name} ${w.items.join('、')}`} crumbName={name} title={`${w.year ? `${w.year} ` : ''}${name} ${w.items.join('＋')}｜施工案例｜ZeroAuto`} description={`${g.area || ''}${w.year ? ` ${w.year} 年` : ''} ${w.brandZh} ${w.model} 到府施工：${w.items.join('、')}${w.product ? `（${w.product}）` : ''}。${w.note}`}>
   <PageHero eyebrow={`${w.brandZh}　${w.year || ''}`} title={name} lead={w.note} image={w.cover} crumbs={[{ label: '施工案例', href: '/works/' }, { label: name }]} />
 
   <section class="section work-detail">
     <div class="wrap">
       <dl class="work-meta" data-reveal>
         <div><dt>品牌</dt><dd>{w.brand} {w.brandZh}</dd></div>
-        {(w.model || SHOW_DRAFT_MARKS) && <div><dt>車型</dt><dd>{w.model || '—'}<Draft show={!w.model} text="待補" /></dd></div>}
+        {(w.model || SHOW_DRAFT_MARKS) && <div><dt>車型</dt><dd>{[w.model, w.trim].filter(Boolean).join(' ') || '—'}<Draft show={!w.model} text="待補" /></dd></div>}
         {(w.year || SHOW_DRAFT_MARKS) && <div><dt>年份</dt><dd>{w.year || '—'}<Draft show={!w.year} text="待補" /></dd></div>}
         <div><dt>安裝項目</dt><dd>{w.items.join('、')}</dd></div>
         {w.product && <div><dt>使用產品</dt><dd>{w.product}</dd></div>}
         {(g.area || SHOW_DRAFT_MARKS) && <div><dt>服務地區</dt><dd>{g.area || '—'}<Draft show={!g.area} text="待補" /></dd></div>}
         {svc && <div><dt>服務類別</dt><dd><a href={`${base}/services/${svc.id}/`} class="link-arrow">{svc.title}</a></dd></div>}
       </dl>
+
+      {stories.length > 0 && (
+        <div class="case-story">
+          <h2 class="detail__h" data-reveal>這位車主的狀況</h2>
+          {stories.map((s) => (
+            <div class="case-story__item" data-reveal>
+              <p class="case-story__date">{s.date}{s.title && <span>{s.title}</span>}</p>
+              <dl>
+                <div><dt>車主的需求</dt><dd>{s.need}</dd></div>
+                <div><dt>我們怎麼做</dt><dd>{s.work}</dd></div>
+              </dl>
+            </div>
+          ))}
+        </div>
+      )}
 
       {w.before && w.after && (
         <div class="work-detail__ba">

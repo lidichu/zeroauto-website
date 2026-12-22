@@ -64,17 +64,31 @@ export const serviceDetails = {
   },
 };
 
+/* ---------- 案例狀況（2026-12-22，依雲端各案例的 Word 說明） ---------- */
+// date 服務時間、title 服務項目（只有一次服務時可省略）、need 車主的狀況、work 我們怎麼做
+export const workStories = {
+  'mitsubishi-zinger': [{ date: '2025 年', need: '希望增加導航及影音播放功能。', work: '拆下原廠車機，裝上 JHY 安卓主機與 AHD 高畫質倒車顯影，完工後逐項測試功能。' }],
+  'honda-accord': [{ date: '2026 年 12 月', need: '希望直接用原車遙控器控制後視鏡收折與展開，停車時更方便。', work: '安裝 HONDA 專用自動折鏡控制組，並測試上鎖收折、解鎖展開都正常。' }],
+  'toyota-corolla-cross': [{ date: '2026 年 8 月', need: '買了新車，想把舊車上的設備移過來，繼續使用原有的電子後視鏡。', work: '從舊車拆下快譯通 S86，移裝到新車 Corolla Cross，並完成功能測試。' }],
+  'toyota-camry': [
+    { date: '2025 年 5 月', title: '第一次安裝', need: '原本使用傳統的前後鏡頭行車記錄器，想試試電子後視鏡，體驗不同的行車視野。', work: '安裝快譯通 S86 電子後視鏡，並完成功能測試。' },
+    { date: '2026 年 12 月', title: '換車移機', need: '換了車，希望把原本安裝的快譯通 S86 移到新車繼續使用。', work: '協助拆卸並移裝到新車，完成功能測試。本頁照片為這次移機的完工照。' },
+  ],
+  'honda-v59gh': [{ date: '2025 年 3 月', need: '原有的行車記錄器故障，需要換新機。不考慮電子後視鏡，想繼續使用一般行車記錄器。', work: '安裝快譯通 V59GH 行車記錄器，並完成功能測試。' }],
+  'nissan-tiida': [{ date: '2025 年 5 月', need: '買了中古車，希望重新安裝行車記錄器。', work: '安裝快譯通 S86 電子後視鏡行車記錄器，並完成功能測試。' }],
+};
+
 /* ---------- 案例照片 ---------- */
 export const workGallery = {
   'mitsubishi-zinger': {
-    area: '', before: ['android-before-1', 'android-before-2', 'camera-before-1'], during: ['android-during-1', 'android-during-2', 'android-during-3'],
+    area: '新北市新莊區', before: ['android-before-1', 'android-before-2', 'camera-before-1'], during: ['android-during-1', 'android-during-2', 'android-during-3'],
     after: ['android-after-1', 'android-after-2', 'camera-after-1', 'camera-after-2', 'camera-after-3'],
   },
-  'honda-accord': { area: '', during: ['during-1', 'during-2', 'during-3', 'during-4', 'during-5', 'during-6', 'during-7'] },
-  'toyota-corolla-cross': { area: '', after: ['after-1', 'after-2', 'after-3', 'after-4'] },
-  'toyota-camry': { area: '', after: ['after-1', 'after-2', 'after-3', 'after-4'] },
-  'honda-v59gh': { area: '', after: ['after-1', 'after-2', 'after-3'] },
-  'nissan-tiida': { area: '', after: ['after-1', 'after-2'] },
+  'honda-accord': { area: '新北市新莊區', during: ['during-1', 'during-2', 'during-3', 'during-4', 'during-5', 'during-6', 'during-7'] },
+  'toyota-corolla-cross': { area: '新北市新莊區', after: ['after-1', 'after-2', 'after-3', 'after-4'] },
+  'toyota-camry': { area: '新北市新莊區', after: ['after-1', 'after-2', 'after-3', 'after-4'] },
+  'honda-v59gh': { area: '新北市新莊區', after: ['after-1', 'after-2', 'after-3'] },
+  'nissan-tiida': { area: '新北市新莊區', after: ['after-1', 'after-2'] },
 };
 
 /* ---------- 關於我們 ---------- */
