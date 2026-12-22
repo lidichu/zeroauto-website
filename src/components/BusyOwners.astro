@@ -1,0 +1,29 @@
+---
+// 走不開的車主：首頁情境區塊（2026-12-22）
+import Icon from './Icon.astro';
+import { busy, contact } from '../data/site.js';
+---
+<section class="section busy" id="busy">
+  <div class="wrap">
+    <div class="busy__grid">
+      <div class="section-head busy__head">
+        <p class="eyebrow" data-reveal>At Your Place</p>
+        <h2 data-reveal>走不開的時候，<br />我們過去。</h2>
+        <p data-reveal>{busy.lead}</p>
+      </div>
+      <ul class="busy__list">
+        {busy.situations.map(([t, p]) => <li data-reveal><h3>{t}</h3><p>{p}</p></li>)}
+      </ul>
+    </div>
+    <div class="busy__day">
+      <h3 class="busy__day-title" data-reveal>安裝當天，您照常過</h3>
+      <ol class="busy__steps">
+        {busy.day.map(([t, p], i) => <li data-reveal><span>{i + 1}</span><h4>{t}</h4><p>{p}</p></li>)}
+      </ol>
+      <div class="busy__end" data-reveal>
+        <p>{busy.end}</p>
+        <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />LINE 約到府時間</a>
+      </div>
+    </div>
+  </div>
+</section>
