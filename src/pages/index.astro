@@ -114,7 +114,7 @@ const others = works.slice(1);
         {services.map((s) => (
           <article class="svc" id={`svc-${s.id}`}>
             <div class="svc__media media">
-              <Image src={img(s.image)} alt={`${s.title}到府安裝`} widths={[480, 800]} sizes="(max-width: 767px) 82vw, 30vw" />
+              <Image src={img(s.listImage || s.image)} alt={`${s.title}到府安裝`} widths={[480, 800]} sizes="(max-width: 767px) 82vw, 30vw" />
             </div>
             <div class="svc__body">
               <p class="svc__no">{s.no}<span>{s.en}</span></p>
