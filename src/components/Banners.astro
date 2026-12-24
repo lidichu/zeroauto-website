@@ -1,23 +1,30 @@
 ---
-// 首頁 Banner 輪播（2026-12-24）：電腦版用整張圖，手機版裁切照片、文字另外排
-import { Image } from 'astro:assets';
+// 首頁第一塊：Banner 輪播＋服務說明與預約按鈕（2026-12-24 取代原本的主視覺）
+// 電腦版用整張圖（上下可略裁，文字都在中段）；手機版用裁切照片，文字另外排
+import { getImage } from 'astro:assets';
 import Icon from './Icon.astro';
 import { img } from '../lib/images.js';
 import { banners, contact } from '../data/site.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const slides = await Promise.all(banners.map(async (b) => ({
+  ...b,
+  full: await getImage({ src: img(`banners/${b.id}.jpg`), widths: [960, 1280, 1672, 2000], format: 'webp', quality: 82 }),
+  crop: await getImage({ src: img(`banners/${b.id}-m.jpg`), widths: [400, 476, 800], format: 'webp', quality: 82 }),
+})));
 ---
 <section class="banners" aria-label="主打服務" data-banners>
-  <div class="banners__inner">
+  <div class="banners__stage">
     <div class="banners__track" data-banners-track>
-      {banners.map((b) => (
+      {slides.map((b, i) => (
         <a class="banner" href={contact.lineHref} target="_blank" rel="noopener">
-          <Image class="banner__full" src={img(`banners/${b.id}.jpg`)} alt={`${b.title}：${b.text}`} widths={[800, 1200, 1600, 2000]} sizes="(max-width: 1560px) 94vw, 1480px" quality={82} />
-          <Image class="banner__crop" src={img(`banners/${b.id}-m.jpg`)} alt="" widths={[400, 638]} sizes="92vw" quality={82} />
+          <picture>
+            <source media="(max-width: 767px)" srcset={b.crop.srcSet.attribute} sizes="100vw" />
+            <img class="banner__img" src={b.full.src} srcset={b.full.srcSet.attribute} sizes="100vw" width={b.full.attributes.width} height={b.full.attributes.height} alt={`${b.title}：${b.text}`} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} decoding="async" />
+          </picture>
           <span class="banner__body">
             <span class="banner__tag">{b.tag}</span>
             <strong class="banner__title">{b.title}</strong>
             <span class="banner__text">{b.text}</span>
-            <span class="banner__chips">{b.chips.map((c) => <span>{c}</span>)}</span>
-            <span class="banner__line"><Icon name="line" />LINE 預約 @826hpsrl</span>
           </span>
         </a>
       ))}
@@ -28,6 +35,16 @@ import { banners, contact } from '../data/site.js';
         {banners.map((b, i) => <button type="button" class:list={[{ 'is-active': i === 0 }]} aria-label={`第 ${i + 1} 張：${b.title}`} data-banners-dot></button>)}
       </div>
       <button type="button" aria-label="下一張" data-banners-next><Icon name="arrow" /></button>
+    </div>
+  </div>
+  <div class="banners__bar">
+    <div>
+      <h1>汽車影音到府安裝</h1>
+      <p>電子後視鏡・行車記錄器・安卓主機<span class="banners__sep">｜</span><br class="sp" />{contact.areas.join('・')}</p>
+    </div>
+    <div class="banners__ctas">
+      <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />LINE 預約到府安裝</a>
+      <a href={`${base}/contact/`} class="btn"><Icon name="form" />線上填寫預約</a>
     </div>
   </div>
 </section>

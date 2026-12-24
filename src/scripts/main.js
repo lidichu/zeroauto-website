@@ -82,36 +82,6 @@ function playIntro() {
 }
 gsap.set('.intro', { clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' });
 
-/* ---------- Hero ---------- */
-function initHero() {
-  const hero = $('[data-hero]');
-  if (!hero) return gsap.timeline();
-  const title = $('.hero__title', hero);
-  const split = SplitText.create(title.children, { type: 'chars', charsClass: 'char' });
-  const tl = gsap.timeline()
-    .from(split.chars, { yPercent: 110, opacity: 0, rotateX: -40, stagger: 0.035, duration: 1.1, ease: 'expo.out' })
-    .from($$('[data-hero-fade]', hero), { y: 24, opacity: 0, stagger: 0.1, duration: 1, ease: 'expo.out' }, '-=0.8')
-    .fromTo($$('.hero__img', hero), { scale: 1.18 }, { scale: 1.08, duration: 2.4, ease: 'expo.out' }, 0);
-
-  // 主視覺圖片輪播（交叉淡入）
-  const imgs = $$('.hero__img', hero);
-  let i = 0;
-  setInterval(() => { imgs[i].classList.remove('is-active'); i = (i + 1) % imgs.length; imgs[i].classList.add('is-active'); }, 6000);
-
-  // 捲動視差
-  gsap.to('[data-hero-media]', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero__content', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-
-  // 滑鼠視差（桌機）
-  if (!isTouch) {
-    const media = $('[data-hero-media]', hero);
-    const qx = gsap.quickTo(media, 'x', { duration: 1.2, ease: 'power3' });
-    const qy = gsap.quickTo(media, 'y', { duration: 1.2, ease: 'power3' });
-    hero.addEventListener('pointermove', (e) => { qx((e.clientX / innerWidth - 0.5) * -24); qy((e.clientY / innerHeight - 0.5) * -16); });
-  }
-  return tl;
-}
-
 /* ---------- 一般進場動畫 ---------- */
 function initBanners() {
   const root = $('[data-banners]');
@@ -259,7 +229,7 @@ function initCta() {
 /* ---------- 內頁標題：逐字浮現 ---------- */
 function initPageHero() {
   const title = $('[data-split-title]');
-  if (!title || $('[data-hero]')) return gsap.timeline();
+  if (!title) return gsap.timeline();
   const split = SplitText.create(title, { type: 'chars', charsClass: 'char' });
   const media = $('[data-page-hero-media]');
   if (media) gsap.to(media, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: media.parentElement, start: 'top top', end: 'bottom top', scrub: true } });
@@ -411,11 +381,9 @@ function initToc() {
 /* ---------- 啟動 ---------- */
 function start() {
   const intro = playIntro();
-  const hero = initHero();
   const pageHero = initPageHero();
-  hero.pause();
   pageHero.pause();
-  intro.add(() => { hero.play(); pageHero.play(); }, intro.duration() ? '-=0.5' : 0);
+  intro.add(() => { pageHero.play(); }, intro.duration() ? '-=0.5' : 0);
   initHoverReveal();
   initWorksFilter();
   initGallery();

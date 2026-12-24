@@ -1,40 +1,6 @@
 /* ================= 首頁 ================= */
 .sp { display: none; }
-@media (max-width: 767px) { .sp { display: inline; } .hero__sep { display: none; } }
-
-/* ---------- Hero ---------- */
-.hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
-.hero__media { position: absolute; inset: -4%; }
-.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; transform: scale(1.08); }
-.hero__img.is-active { opacity: 1; }
-.hero__shade {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, rgba(11,11,12,.94) 0%, rgba(11,11,12,.8) 42%, rgba(11,11,12,.45) 72%, rgba(11,11,12,.6) 100%),
-    linear-gradient(0deg, var(--bg) 0%, rgba(11,11,12,0) 30%);
-}
-.hero__content { position: relative; z-index: 2; align-self: center; display: grid; gap: 28px; padding-top: calc(var(--header-h) + 40px); }
-.hero__title { font-size: var(--fs-hero); font-weight: 600; line-height: 1.22; letter-spacing: 0.06em; }
-.hero__title > span { display: block; }
-.hero__title > span:last-child { color: var(--text); }
-.hero__title .char { display: inline-block; }
-.hero__sub { color: var(--text-2); max-width: 36em; }
-.hero__ctas { display: flex; flex-wrap: wrap; gap: 14px; }
-.hero__foot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding-bottom: 32px; color: var(--text-2); font-size: .88rem; letter-spacing: 0.14em; }
-.hero__scroll { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-en); text-transform: uppercase; }
-.hero__scroll i { width: 1px; height: 44px; background: var(--line-2); position: relative; overflow: hidden; }
-.hero__scroll i::after { content: ''; position: absolute; inset: 0; background: var(--red); animation: scrollLine 2.2s var(--ease) infinite; }
-@keyframes scrollLine { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
-.hero__area { display: inline-flex; align-items: center; gap: 8px; }
-.hero__area svg { width: 18px; height: 18px; color: var(--red); }
-
-@media (max-width: 767px) {
-  .hero__shade { background: linear-gradient(0deg, var(--bg) 8%, rgba(11,11,12,.6) 45%, rgba(11,11,12,.35) 100%); }
-  .hero__content { align-self: end; padding-bottom: 24px; gap: 22px; }
-  .hero__ctas .btn { flex: 1 1 100%; }
-  .hero__foot { padding-bottom: 20px; }
-  .hero__scroll { display: none; }
-}
+@media (max-width: 767px) { .sp { display: inline; } }
 
 /* ---------- 品牌宣言 ---------- */
 .manifesto { padding-block: clamp(120px, 18vw, 240px); }
@@ -310,35 +276,40 @@
 .warranty__list p { color: rgba(35, 24, 21, .78); }
 @media (max-width: 1023px) { .warranty__grid { grid-template-columns: 1fr; } }
 
-/* Banner 輪播（2026-12-24） */
-.banners { padding-block: clamp(40px, 6vw, 88px); }
-.banners__inner { width: min(94%, 1480px); margin-inline: auto; }
-.banners__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius); }
+/* 首頁第一塊：Banner 輪播（2026-12-24） */
+.banners { --bar: 124px; padding-top: var(--header-h); }
+.banners__stage { position: relative; }
+.banners__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .banners__track::-webkit-scrollbar { display: none; }
 .banner { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; background: var(--bg-2); }
-.banner__full { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.banner__crop, .banner__body { display: none; }
-.banners__nav { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 20px; }
-.banners__nav button { padding: 0; background: none; border: 0; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; color: var(--text); }
-.banners__nav > button { border: 1px solid var(--line-2); border-radius: 50%; transition: border-color .3s, background .3s; }
-.banners__nav > button:hover { border-color: var(--red); background: var(--red); }
+/* 高度配合視窗，讓按鈕留在第一屏；最多裁掉圖的 37%（文字都在中段） */
+.banner__img { display: block; width: 100%; height: clamp(35.4vw, 100svh - var(--header-h) - var(--bar), 56.25vw); object-fit: cover; }
+.banner__body { display: none; }
+.banners__nav { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; padding: 0 4px; border-radius: 99px; background: rgba(11, 11, 12, .6); }
+.banners__nav button { padding: 0; background: none; border: 0; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; color: var(--text); transition: color .3s; }
+.banners__nav > button:hover { color: #fff; }
 .banners__nav svg { width: 18px; height: 18px; }
 [data-banners-prev] svg { transform: scaleX(-1); }
 .banners__dots { display: flex; }
-.banners__dots button::before { content: ''; width: 28px; height: 3px; background: var(--line-2); transition: background .3s; }
+.banners__dots button::before { content: ''; width: 28px; height: 3px; background: rgba(255, 255, 255, .35); transition: background .3s; }
 .banners__dots .is-active::before { background: var(--red); }
+.banners__bar { min-height: var(--bar); max-width: 1560px; margin-inline: auto; padding: 20px var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; }
+.banners__bar h1 { font-size: 1.6rem; }
+.banners__bar p { margin-top: 4px; color: var(--text-2); }
+.banners__ctas { display: flex; gap: 14px; flex: none; }
+@media (max-width: 1023px) and (min-width: 768px) { .banners__bar { flex-direction: column; align-items: flex-start; } .banners { --bar: 184px; } }
 @media (max-width: 767px) {
-  .banner { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .banner__full { display: none; }
-  .banner__crop { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
-  .banner__body { flex: 1; display: grid; gap: 12px; align-content: start; justify-items: start; padding: 24px 20px 28px; }
+  .banners__sep { display: none; }
+  .banner { display: flex; flex-direction: column; }
+  .banner__img { height: auto; aspect-ratio: 16 / 9; }
+  .banner__body { flex: 1; display: grid; gap: 6px; align-content: start; padding: 18px var(--gutter) 14px; }
   .banner__tag { color: #d9b45b; font-size: .92rem; letter-spacing: .06em; }
   .banner__title { font-size: 1.42rem; line-height: 1.4; }
-  .banner__text { color: var(--text-2); }
-  .banner__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .banner__chips span { padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 99px; font-size: .88rem; }
-  .banner__line { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; color: #d9b45b; font-weight: 600; }
-  .banner__line svg { width: 22px; height: 22px; }
+  .banner__text { color: var(--text-2); font-size: 1rem; }
+  .banners__nav { position: static; transform: none; justify-content: center; background: var(--bg-2); border-radius: 0; }
+  .banners__bar { flex-direction: column; align-items: stretch; gap: 16px; padding-block: 18px 32px; }
+  .banners__bar h1 { font-size: 1.3rem; }
+  .banners__ctas { flex-direction: column; gap: 10px; }
 }
 
 /* 服務區塊的保固承諾（2026-12-24） */

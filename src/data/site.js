@@ -97,8 +97,8 @@ export const craft = [
 
 // 首頁 Banner 輪播：圖片在 src/assets/banners/{id}.jpg（手機版 {id}-m.jpg），文字給手機版與圖片說明用
 export const banners = [
-  { id: 'warranty', tag: '安心售後保固・服務至上', title: '保固期內・免費到府處理到好', text: '依各原廠保固期間（如快譯通主機 3 年），一通電話免費到府檢修', chips: ['零奔波安心售後', '雙北・桃園・基隆'] },
   { id: 'install', tag: 'Mobile Service', title: '指定車位・到府安裝', text: '告訴我們愛車停哪裡，專業技師到府施工，完工立即通知', chips: ['免跑門市', '住家/公司皆可', '雙北・桃園・基隆'] },
+  { id: 'warranty', tag: '安心售後保固・服務至上', title: '保固期內・免費到府處理到好', text: '依各原廠保固期間（如快譯通主機 3 年），一通電話免費到府檢修', chips: ['零奔波安心售後', '雙北・桃園・基隆'] },
 ];
 
 // 走不開的車主（首頁情境區塊）

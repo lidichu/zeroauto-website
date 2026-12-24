@@ -21,31 +21,7 @@ const featured = works[0];
 const others = works.slice(1);
 ---
 <Base isHome>
-  <!-- 1. 主視覺 -->
-  <section class="hero grain" data-hero>
-    <div class="hero__media" data-hero-media>
-      <Image src={img('works/toyota-corolla-cross/after-2.jpg')} alt="夜間行駛中的電子後視鏡畫面" widths={[640, 960, 1600]} sizes="100vw" loading="eager" fetchpriority="high" class="hero__img is-active" />
-      <Image src={img('works/toyota-camry/after-2.jpg')} alt="地下室停車場中的電子後視鏡畫面" widths={[640, 960, 1600]} sizes="100vw" class="hero__img" />
-    </div>
-    <div class="hero__shade"></div>
-    <div class="wrap hero__content">
-      <p class="eyebrow" data-hero-fade>Mobile Installation</p>
-      <h1 class="hero__title" data-split>
-        <span>專注細節，</span><span>讓每一次升級<br class="sp" />都值得信賴。</span>
-      </h1>
-      <p class="hero__sub" data-hero-fade>電子後視鏡・行車記錄器・安卓主機<span class="hero__sep">｜</span><br class="sp" />預約制到府安裝・保固免費到府處理<br />{contact.areas.join(' / ')}</p>
-      <div class="hero__ctas" data-hero-fade>
-        <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />LINE 預約到府安裝</a>
-        <a href={`${base}/contact/`} class="btn"><Icon name="form" />線上填寫預約</a>
-      </div>
-    </div>
-    <div class="hero__foot wrap" data-hero-fade>
-      <span class="hero__scroll"><i></i>Scroll</span>
-      <span class="hero__area"><Icon name="pin" />到府服務：{contact.areas.join('・')}</span>
-    </div>
-  </section>
-
-  <!-- Banner 輪播 -->
+  <!-- 1. 主視覺：Banner 輪播＋預約按鈕 -->
   <Banners />
 
   <!-- 2. 車款說明：案例照片少，但能處理的車款很多 -->
