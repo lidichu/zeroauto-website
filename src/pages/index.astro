@@ -8,6 +8,7 @@ import BeforeAfter from '../components/BeforeAfter.astro';
 import WorkCard from '../components/WorkCard.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import BusyOwners from '../components/BusyOwners.astro';
+import Warranty from '../components/Warranty.astro';
 import CarCoverage from '../components/CarCoverage.astro';
 import Qa from '../components/Qa.astro';
 import { brand, contact, stats, services, craft, process, works, reviews, guides, homeFaq } from '../data/site.js';
@@ -30,7 +31,7 @@ const others = works.slice(1);
       <h1 class="hero__title" data-split>
         <span>專注細節，</span><span>讓每一次升級<br class="sp" />都值得信賴。</span>
       </h1>
-      <p class="hero__sub" data-hero-fade>電子後視鏡・行車記錄器・安卓主機<span class="hero__sep">｜</span><br class="sp" />預約制到府安裝・{contact.areas.join(' / ')}</p>
+      <p class="hero__sub" data-hero-fade>電子後視鏡・行車記錄器・安卓主機<span class="hero__sep">｜</span><br class="sp" />預約制到府安裝・保固到府處理<br />{contact.areas.join(' / ')}</p>
       <div class="hero__ctas" data-hero-fade>
         <a href={contact.lineHref} target="_blank" rel="noopener" class="btn btn--primary"><Icon name="line" />LINE 預約到府安裝</a>
         <a href={`${base}/contact/`} class="btn"><Icon name="form" />線上填寫預約</a>
@@ -47,6 +48,9 @@ const others = works.slice(1);
 
   <!-- 走不開的車主：情境與安裝當天流程 -->
   <BusyOwners />
+
+  <!-- 保固到府處理 -->
+  <Warranty />
 
   <!-- 3. 到府服務 + 信任數據 -->
   <section class="section coverage" id="coverage">

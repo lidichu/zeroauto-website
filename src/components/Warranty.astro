@@ -1,0 +1,16 @@
+---
+// 保固到府處理：首頁主打區塊（2026-12-24）
+import { warranty } from '../data/site.js';
+---
+<section class="section warranty" id="warranty">
+  <div class="wrap warranty__grid">
+    <div class="section-head warranty__head">
+      <p class="eyebrow" data-reveal>Warranty</p>
+      <h2 data-reveal>保固期間，<br />我們一樣過去。</h2>
+      <p data-reveal>{warranty.lead}</p>
+    </div>
+    <ol class="warranty__list">
+      {warranty.steps.map(([t, p], i) => <li data-reveal><span>{i + 1}</span><div><h3>{t}</h3><p>{p}</p></div></li>)}
+    </ol>
+  </div>
+</section>
