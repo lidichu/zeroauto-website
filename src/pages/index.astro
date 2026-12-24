@@ -8,6 +8,7 @@ import BeforeAfter from '../components/BeforeAfter.astro';
 import WorkCard from '../components/WorkCard.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import BusyOwners from '../components/BusyOwners.astro';
+import Banners from '../components/Banners.astro';
 import Warranty from '../components/Warranty.astro';
 import CarCoverage from '../components/CarCoverage.astro';
 import Qa from '../components/Qa.astro';
@@ -42,6 +43,9 @@ const others = works.slice(1);
       <span class="hero__area"><Icon name="pin" />到府服務：{contact.areas.join('・')}</span>
     </div>
   </section>
+
+  <!-- Banner 輪播 -->
+  <Banners />
 
   <!-- 2. 車款說明：案例照片少，但能處理的車款很多 -->
   <CarCoverage />

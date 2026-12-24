@@ -1,0 +1,33 @@
+---
+// 首頁 Banner 輪播（2026-12-24）：電腦版用整張圖，手機版裁切照片、文字另外排
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { img } from '../lib/images.js';
+import { banners, contact } from '../data/site.js';
+---
+<section class="banners" aria-label="主打服務" data-banners>
+  <div class="banners__inner">
+    <div class="banners__track" data-banners-track>
+      {banners.map((b) => (
+        <a class="banner" href={contact.lineHref} target="_blank" rel="noopener">
+          <Image class="banner__full" src={img(`banners/${b.id}.jpg`)} alt={`${b.title}：${b.text}`} widths={[800, 1200, 1600, 2000]} sizes="(max-width: 1560px) 94vw, 1480px" quality={82} />
+          <Image class="banner__crop" src={img(`banners/${b.id}-m.jpg`)} alt="" widths={[400, 638]} sizes="92vw" quality={82} />
+          <span class="banner__body">
+            <span class="banner__tag">{b.tag}</span>
+            <strong class="banner__title">{b.title}</strong>
+            <span class="banner__text">{b.text}</span>
+            <span class="banner__chips">{b.chips.map((c) => <span>{c}</span>)}</span>
+            <span class="banner__line"><Icon name="line" />LINE 預約 @826hpsrl</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="banners__nav">
+      <button type="button" aria-label="上一張" data-banners-prev><Icon name="arrow" /></button>
+      <div class="banners__dots">
+        {banners.map((b, i) => <button type="button" class:list={[{ 'is-active': i === 0 }]} aria-label={`第 ${i + 1} 張：${b.title}`} data-banners-dot></button>)}
+      </div>
+      <button type="button" aria-label="下一張" data-banners-next><Icon name="arrow" /></button>
+    </div>
+  </div>
+</section>

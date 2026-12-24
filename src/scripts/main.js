@@ -113,6 +113,36 @@ function initHero() {
 }
 
 /* ---------- 一般進場動畫 ---------- */
+function initBanners() {
+  const root = $('[data-banners]');
+  if (!root) return;
+  const track = $('[data-banners-track]', root);
+  const dots = $$('[data-banners-dot]', root);
+  const n = dots.length;
+  let cur = 0, timer = 0, inView = false, held = false;
+  const go = (i) => track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: 'smooth' });
+  const play = () => {
+    clearInterval(timer);
+    if (inView && !held) timer = setInterval(() => { if (!document.hidden) go(cur + 1); }, 6000);
+  };
+  track.addEventListener('scroll', () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i === cur) return;
+    cur = i;
+    dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
+    play();
+  }, { passive: true });
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  $('[data-banners-prev]', root).addEventListener('click', () => go(cur - 1));
+  $('[data-banners-next]', root).addEventListener('click', () => go(cur + 1));
+  // 滑鼠停在圖上或手指按住時先不要換
+  const hold = (v) => () => { held = v; play(); };
+  if (!isTouch) { root.addEventListener('pointerenter', hold(true)); root.addEventListener('pointerleave', hold(false)); }
+  track.addEventListener('touchstart', hold(true), { passive: true });
+  ['touchend', 'touchcancel'].forEach((e) => track.addEventListener(e, hold(false), { passive: true }));
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; play(); }, { threshold: 0.4 }).observe(track);
+}
+
 function initReveals() {
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 88%',
@@ -396,6 +426,7 @@ function start() {
   initChapters();
   initToc();
   initReveals();
+  initBanners();
   initMap();
   initCounters();
   initParallax();
