@@ -340,3 +340,14 @@
   .banner__line { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; color: #d9b45b; font-weight: 600; }
   .banner__line svg { width: 22px; height: 22px; }
 }
+
+/* 服務區塊的保固承諾（2026-12-24） */
+.promise { background: var(--red-deep); color: #fff; }
+.promise__in { display: flex; justify-content: space-between; align-items: center; gap: clamp(28px, 5vw, 80px); padding-block: clamp(48px, 6vw, 88px); }
+.promise__tag { margin-bottom: 14px; letter-spacing: .14em; color: rgba(255, 255, 255, .85); }
+.promise h2 { font-size: var(--fs-h2); color: #fff; }
+.promise__text { margin-top: 16px; max-width: 48em; text-wrap: balance; font-size: 1.1rem; color: rgba(255, 255, 255, .92); }
+.promise__btn { flex: none; background: #fff; --b: #fff; color: var(--red-deep); }
+.promise__btn::before { background: var(--ink); }
+.promise__btn:hover { color: #fff; --b: var(--ink); }
+@media (max-width: 767px) { .promise__in { flex-direction: column; align-items: stretch; } }

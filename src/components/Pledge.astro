@@ -1,0 +1,15 @@
+---
+// 服務區塊下方的保固承諾（2026-12-24）：首頁服務卡片後、服務項目頁清單後共用
+import Icon from './Icon.astro';
+import { promise, contact } from '../data/site.js';
+---
+<section class="promise" aria-labelledby="promise-title">
+  <div class="wrap promise__in">
+    <div>
+      <p class="promise__tag" data-reveal>{promise.tag}</p>
+      <h2 id="promise-title" data-reveal>{promise.title[0]}<br class="sp" />{promise.title[1]}</h2>
+      <p class="promise__text" data-reveal>{promise.text}</p>
+    </div>
+    <a href={contact.lineHref} target="_blank" rel="noopener" class="btn promise__btn"><Icon name="line" />LINE 聯絡我們</a>
+  </div>
+</section>

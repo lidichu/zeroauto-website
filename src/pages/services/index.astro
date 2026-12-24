@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Pledge from '../../components/Pledge.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import Draft from '../../components/Draft.astro';
 import { img } from '../../lib/images.js';
@@ -30,6 +31,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="hover-img" data-hover-follow aria-hidden="true"><img alt="" /></div>
     </div>
   </section>
+
+  <Pledge />
 
   <section class="section process">
     <div class="wrap process__grid">
