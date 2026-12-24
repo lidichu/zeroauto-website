@@ -12,8 +12,8 @@ import { img } from '../lib/images.js';
 import { contact, brand, nav, services } from '../data/site.js';
 
 const {
-  title = '汽車影音到府安裝・保固到府處理｜雙北桃園基隆｜ZeroAuto 立曄汽車',
-  description = '不分廠牌，預約制到府安裝行車記錄器、電子後視鏡、安卓主機、倒車顯影、360 環景與汽車音響。商品保固期間內有任何問題，我們到府處理。服務台北市、新北市、桃園市、基隆市。',
+  title = '汽車影音到府安裝・保固免費到府處理｜雙北桃園基隆｜ZeroAuto 立曄汽車',
+  description = '不分廠牌，預約制到府安裝行車記錄器、電子後視鏡、安卓主機、倒車顯影、360 環景與汽車音響。商品保固期間內有任何問題，我們免費到府處理。服務台北市、新北市、桃園市、基隆市。',
   isHome = false,
   noindex = false,
   image = 'works/toyota-corolla-cross/after-2.jpg', // 分享預覽圖（src/assets 下的路徑）
@@ -40,7 +40,7 @@ const business = {
   logo: new URL(`${base}/logo.png`, Astro.site).href,
   image: new URL((await getImage({ src: img('works/toyota-corolla-cross/after-2.jpg'), width: 1200, format: 'jpg' })).src, Astro.site).href,
   telephone: '+886-972-282902',
-  description: '預約制到府汽車影音與車用電子安裝服務，不分廠牌，商品保固期間內到府處理。服務台北市、新北市、桃園市、基隆市，沒有門市。',
+  description: '預約制到府汽車影音與車用電子安裝服務，不分廠牌，商品保固期間內免費到府處理。服務台北市、新北市、桃園市、基隆市，沒有門市。',
   areaServed: contact.areas.map((a) => ({ '@type': 'City', name: a })),
   knowsAbout: ['電子後視鏡安裝', '行車記錄器安裝', '安卓主機安裝', '倒車顯影', '360 環景', '汽車音響', '電動尾門'],
   hasOfferCatalog: {
