@@ -247,10 +247,20 @@ function initHoverReveal() {
   const im = $('img', box);
   const qx = gsap.quickTo(box, 'x', { duration: 0.6, ease: 'power3' });
   const qy = gsap.quickTo(box, 'y', { duration: 0.6, ease: 'power3' });
-  addEventListener('pointermove', (e) => { qx(e.clientX + 30); qy(e.clientY - 110); });
+  let px = 0, py = 0;
+  const hide = () => gsap.to(box, { opacity: 0, scale: 0.85, duration: 0.4, overwrite: 'auto' });
+  // 預覽圖不高過清單上緣，避免蓋到頁首文字
+  const top = () => Math.max(py - 110, list.getBoundingClientRect().top);
+  addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; qx(px + 30); qy(top()); });
+  // 捲動時滑鼠沒動也要跟著更新；離開清單就收起
+  addEventListener('scroll', () => {
+    const y = top(), r = list.getBoundingClientRect();
+    qy(y, y);
+    if (py < r.top || py > r.bottom) hide();
+  }, { passive: true });
   $$('[data-hover-img]', list).forEach((a) => {
-    a.addEventListener('pointerenter', () => { im.src = a.dataset.hoverImg; gsap.to(box, { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }); });
-    a.addEventListener('pointerleave', () => gsap.to(box, { opacity: 0, scale: 0.85, duration: 0.4 }));
+    a.addEventListener('pointerenter', () => { im.src = a.dataset.hoverImg; gsap.to(box, { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out', overwrite: 'auto' }); });
+    a.addEventListener('pointerleave', hide);
   });
 }
 
