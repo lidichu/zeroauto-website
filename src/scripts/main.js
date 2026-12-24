@@ -93,7 +93,7 @@ function initBanners() {
   const go = (i) => track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: 'smooth' });
   const play = () => {
     clearInterval(timer);
-    if (inView && !held) timer = setInterval(() => { if (!document.hidden) go(cur + 1); }, 3000);
+    if (inView && !held) timer = setInterval(() => { if (!document.hidden) go(cur + 1); }, 4000);
   };
   track.addEventListener('scroll', () => {
     const i = Math.round(track.scrollLeft / track.clientWidth);
